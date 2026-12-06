@@ -260,9 +260,21 @@ def write_if_changed(path: Path, content: str) -> bool:
     return True
 
 
+def build_manifest(df: pd.DataFrame) -> dict[str, Any]:
+    """Daftar partisi untuk web (situs statis tidak bisa membaca isi folder)."""
+    if df.empty:
+        return {"partitions": []}
+    keys = df["origin_time_utc"].map(partition_key)
+    counts = keys.value_counts().sort_index()
+    return {"partitions": [
+        {"file": f"events/{k}.csv", "month": k, "n_events": int(n)} for k, n in counts.items()
+    ]}
+
+
 def write_dataset(df: pd.DataFrame, events_dir: Path, latest_path: Path,
-                  now: datetime, window_days: int) -> list[Path]:
-    """Tulis partisi CSV + latest.geojson; kembalikan daftar file yang berubah.
+                  now: datetime, window_days: int,
+                  manifest_path: Path | None = None) -> list[Path]:
+    """Tulis partisi CSV + latest.geojson + manifest; kembalikan daftar file yang berubah.
 
     Partisi yang tidak lagi punya event (mis. event pindah bulan karena
     revisi waktu) dihapus agar tidak ada baris ganda antar-partisi.
@@ -281,4 +293,6 @@ def write_dataset(df: pd.DataFrame, events_dir: Path, latest_path: Path,
     geo = build_latest_geojson(df, now, window_days)
     if write_if_changed(latest_path, dumps_json(geo)):
         changed.append(latest_path)
+    if manifest_path is not None and write_if_changed(manifest_path, dumps_json(build_manifest(df))):
+        changed.append(manifest_path)
     return changed

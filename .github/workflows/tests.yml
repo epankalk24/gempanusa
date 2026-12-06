@@ -23,7 +23,7 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q
 
-  watchdog:
+  javascript:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -31,4 +31,4 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
-      - run: node --test watchdog/tests/watchdog.test.js
+      - run: node --test watchdog/tests/watchdog.test.js web/tests/common.test.js

@@ -27,6 +27,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || vars.INGEST_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      committed: ${{ steps.commit.outputs.committed }}
     steps:
       - uses: actions/checkout@v6
 
@@ -49,6 +51,7 @@ jobs:
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
 
       - name: Commit perubahan data
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -59,7 +62,10 @@ jobs:
           fi
           git commit -m "data: pembaruan otomatis $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do
-            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "committed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             echo "Push gagal (percobaan $i), mencoba lagi..."
             sleep $((i * 5))
           done
@@ -112,3 +118,14 @@ jobs:
                 owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, state: 'closed',
               });
             }
+
+  # Deploy ulang situs bila data berubah (juga saat run gagal sebagian tetapi
+  # status.json di-commit). Hanya dari branch default.
+  deploy-pages:
+    needs: ingest
+    if: always() && needs.ingest.outputs.committed == 'true' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

@@ -97,7 +97,7 @@ def run(cfg: PipelineConfig, now: datetime | None = None,
         else:
             data_ok = True
             changed = write_dataset(result.df, paths.events_dir, paths.latest_geojson,
-                                    now, cfg.latest_window_days)
+                                    now, cfg.latest_window_days, paths.manifest_json)
             events_total = int(len(result.df))
             cutoff = format_utc(now - timedelta(days=cfg.latest_window_days))
             events_recent = int((result.df["origin_time_utc"] >= cutoff).sum())

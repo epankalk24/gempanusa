@@ -33,6 +33,8 @@ def test_first_run_writes_dataset(cfg, no_sleep):
     bangkalan = df[df["latitude"] == -6.25].iloc[0]
     assert bangkalan["source_feeds"] == "gempaterkini;gempadirasakan"
     assert bangkalan["felt_text"] == "III Kab. Badung, II Kota Denpasar"
+    manifest = json.loads(cfg.paths.manifest_json.read_text(encoding="utf-8"))
+    assert manifest == {"partitions": [{"file": "events/2026-12.csv", "month": "2026-12", "n_events": 4}]}
     st = _status(cfg)
     assert st["status"] == "ok" and st["last_success_at"] == "2026-12-06T18:00:00Z"
     assert st["counts"]["events_total"] == 4

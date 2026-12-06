@@ -39,3 +39,4 @@ desktop.ini
 # --- Data sementara ---
 *.tmp
 data/_tmp/
+_site/

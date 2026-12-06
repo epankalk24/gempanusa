@@ -104,6 +104,10 @@ class PathConfig:
         return self.data_dir / "latest.geojson"
 
     @property
+    def manifest_json(self) -> Path:
+        return self.data_dir / "manifest.json"
+
+    @property
     def status_json(self) -> Path:
         return self.data_dir / "status.json"
 

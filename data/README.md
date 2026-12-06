@@ -7,6 +7,7 @@ File di folder ini **ditulis hanya oleh workflow `Ingest BMKG`** (`.github/workf
 | `events/YYYY-MM.csv` | Semua event yang pernah terlihat, dipartisi per bulan **UTC** waktu kejadian |
 | `latest.geojson` | Event 30 hari terakhir (RFC 7946, koordinat `[lon, lat]`, EPSG:4326) |
 | `status.json` | Kesehatan pipeline: status, waktu sukses terakhir, status per feed |
+| `manifest.json` | Daftar partisi bulanan dan jumlah event (dipakai web) |
 
 ## Sumber dan cakupan
 

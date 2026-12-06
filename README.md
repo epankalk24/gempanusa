@@ -13,7 +13,7 @@ Pemantau gempa near-real-time dan laporan seismik bulanan Indonesia, dibangun da
 | 0. Fondasi | struktur repo, `.gitignore`, lisensi, log keputusan | selesai di PR ini |
 | 1. Pipeline | ingest BMKG → `data/` tiap 30 menit, validasi, dedup, tes | selesai di PR ini |
 | 2. Pengawas | Apps Script: email bila data basi + cadangan ke Google Drive (`watchdog/`) | kode siap, perlu dipasang manual |
-| 3. Web | peta MapLibre, riwayat & unduh, GitHub Pages | berikutnya |
+| 3. Web | peta MapLibre, riwayat & unduh (`web/`), deploy GitHub Pages | kode siap, perlu aktifkan Pages |
 | 5. Laporan | laporan bulanan HTML otomatis + pembanding USGS | berikutnya |
 
 ## Arsitektur
@@ -39,6 +39,16 @@ Jadwal 30 menit **mati secara default**. Ketentuan Penggunaan BMKG mewajibkan iz
 Settings → Secrets and variables → Actions → tab **Variables** → New repository variable: `INGEST_ENABLED` = `true`. Izin tulis untuk commit `data/` sudah dideklarasikan di workflow (`permissions: contents: write`), jadi pengaturan izin repo tidak perlu diubah.
 
 Uji sekali secara manual dari tab Actions → *Ingest BMKG* → *Run workflow*. Run manual tidak memerlukan variabel di atas.
+
+## Web (GitHub Pages)
+
+`web/` berisi situs statis tanpa build step: peta 30 hari terakhir (`index.html`), riwayat dengan filter (`riwayat.html`), dan indeks laporan (`laporan/`). Workflow `pages.yml` merakit `web/` + `data/` dan mendeploy-nya; `ingest.yml` memanggilnya setiap kali data berubah.
+
+Aktifkan sekali: Settings → Pages → Build and deployment → Source: **GitHub Actions**. Situs akan ada di `https://epankalk24.github.io/gempanusa/`.
+
+Pratinjau lokal: `bash scripts/build_site.sh && python -m http.server -d _site 8000`, lalu buka <http://localhost:8000>.
+
+Peta dasar dari OpenFreeMap (gratis, tanpa kunci API); bila tidak tersedia, titik gempa tetap tampil di atas latar polos. MapLibre GL JS 5.24.1 disertakan di `web/vendor/` agar situs tidak bergantung pada CDN.
 
 ## Data
 
@@ -69,6 +79,8 @@ pipeline/           config · fetch · transform · schema · store · status ·
 tests/              tes unit dan end-to-end dengan fixture BMKG asli
 data/               keluaran pipeline (jangan diedit manual)
 watchdog/           Apps Script: pengawas data basi + cadangan Google Drive
+web/                situs statis (peta, riwayat, laporan) + vendor MapLibre
+scripts/            build_site.sh (rakit situs ke _site/)
 docs/               log keputusan
 ```
 

@@ -11,6 +11,7 @@ Format: tanggal · keputusan · alasan · dampak. Keputusan terbaru di atas. Ren
 | T2 | Lisensi kode: MIT dipakai sebagai default di PR fondasi | Tidak | Alternatif: Apache-2.0 (ada klausul paten). Ganti `LICENSE` bila tidak setuju. Lisensi kode tidak berlaku untuk data BMKG. |
 | T3 | Alamat email penerima pengawas | Tidak (Fase 2) | Default: akun Google pemilik skrip. |
 | T4 | Domain kustom atau `*.github.io` | Tidak | |
+| T5 | Logo BMKG di situs | Tidak | Ketentuan BMKG 9.1 menyebut penggunaan logo sesuai ketentuan logo BMKG. Situs saat ini memakai atribusi teks + tautan, tanpa logo, agar tidak terkesan situs resmi BMKG. Pastikan saat meminta izin (T1). |
 
 ### Rincian T1 (dibaca 6 Des 2026, belum nasihat hukum)
 
@@ -31,6 +32,19 @@ Opsi:
 3. Jadikan repo privat (data tidak diterbitkan). Konsekuensi: menit Actions privat terbatas (cron 30 menit memakai sebagian besar kuota gratis bulanan) dan GitHub Pages gratis tidak tersedia untuk repo privat di akun Free.
 
 ## Keputusan
+
+### 2026-12-06 · Simbol peta: warna = kelas kedalaman, ukuran = magnitudo
+- **Keputusan:** menyimpang sedikit dari PRD R5 ("warna dan ukuran berdasarkan magnitudo"). Warna menyatakan kelas kedalaman (dangkal < 70 km `#B83A4B`, menengah 70–300 km `#EDAE49`, dalam > 300 km `#00798C`), ukuran menyatakan magnitudo.
+- **Alasan:** konvensi peta seismisitas (mis. USGS); dua variabel lebih informatif dari satu variabel yang dikodekan dua kali. Syarat PRD "legenda tidak hanya bergantung pada warna" tetap terpenuhi: magnitudo dibaca dari ukuran, kedalaman juga tertulis di daftar dan panel detail.
+- **Dampak:** bila ingin kembali ke PRD, ubah `circle-color` di `web/js/map.js`.
+
+### 2026-12-06 · Unduhan dataset di web ditahan
+- **Keputusan:** tombol unduh CSV/GeoJSON di halaman riwayat nonaktif (`downloadsEnabled: false` di `web/js/common.js`) sampai T1 diputuskan, sesuai PRD (T1 memblokir R6).
+
+### 2026-12-06 · Situs dideploy lewat Actions, dipanggil dari ingest
+- **Keputusan:** `pages.yml` (sumber Pages: GitHub Actions) merakit `web/` + `data/`. `ingest.yml` memanggilnya setelah commit data.
+- **Alasan:** commit oleh `GITHUB_TOKEN` tidak memicu event `push`, sehingga tanpa pemanggilan eksplisit situs tidak pernah menampilkan data baru. Data disajikan dari domain yang sama (tanpa CORS, tanpa bergantung pada raw.githubusercontent.com).
+- **Dampak:** satu deploy per perubahan data (umumnya beberapa kali per hari).
 
 ### 2026-12-06 · Cadangan data ke Google Drive lewat Apps Script (pull), bukan dari Actions
 - **Keputusan:** salinan cadangan berkala dari repo ke `My Drive/WorkSpace/Gempa_NearTime` dibuat oleh Apps Script yang sama dengan pengawas. Skrip mengunduh file `data/` dari GitHub (publik, tanpa token) dan menyimpannya ke Drive. Repo tetap satu-satunya sumber kebenaran; Drive hanya salinan.
