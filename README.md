@@ -12,7 +12,7 @@ Pemantau gempa near-real-time dan laporan seismik bulanan Indonesia, dibangun da
 |---|---|---|
 | 0. Fondasi | struktur repo, `.gitignore`, lisensi, log keputusan | selesai di PR ini |
 | 1. Pipeline | ingest BMKG → `data/` tiap 30 menit, validasi, dedup, tes | selesai di PR ini |
-| 2. Pengawas | Apps Script: email bila data basi + cadangan ke Google Drive | berikutnya |
+| 2. Pengawas | Apps Script: email bila data basi + cadangan ke Google Drive (`watchdog/`) | kode siap, perlu dipasang manual |
 | 3. Web | peta MapLibre, riwayat & unduh, GitHub Pages | berikutnya |
 | 5. Laporan | laporan bulanan HTML otomatis + pembanding USGS | berikutnya |
 
@@ -68,6 +68,7 @@ Pakai `--data-dir` saat mencoba lokal agar tidak bentrok dengan `data/` yang di-
 pipeline/           config · fetch · transform · schema · store · status · run
 tests/              tes unit dan end-to-end dengan fixture BMKG asli
 data/               keluaran pipeline (jangan diedit manual)
+watchdog/           Apps Script: pengawas data basi + cadangan Google Drive
 docs/               log keputusan
 ```
 
