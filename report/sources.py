@@ -94,7 +94,8 @@ def parse_usgs_geojson(payload: Any) -> list[dict[str, Any]]:
                 "place": str(p.get("place") or ""),
                 "review_status": str(p.get("status") or ""),
                 "tsunami_flag": bool(p.get("tsunami")),
-                "url": str(p.get("url") or ""),
+                # Hanya tautan https (nilai ini dirender sebagai href di laporan).
+                "url": str(p.get("url") or "") if str(p.get("url") or "").startswith("https://") else "",
             })
         except (KeyError, TypeError, ValueError) as exc:
             raise SourceError(f"fitur USGS tidak valid ({f.get('id')}): {exc}") from exc
