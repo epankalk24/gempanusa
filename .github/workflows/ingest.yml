@@ -8,7 +8,7 @@ on:
     - cron: "7,37 * * * *"
   workflow_dispatch:
 
-# Jangan biarkan dua run menulis bersamaan.
+# Jangan biarkan dua run ingest menulis bersamaan.
 concurrency:
   group: ingest
   cancel-in-progress: false

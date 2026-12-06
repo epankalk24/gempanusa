@@ -8,6 +8,7 @@ File di folder ini **ditulis hanya oleh workflow `Ingest BMKG`** (`.github/workf
 | `latest.geojson` | Event 30 hari terakhir (RFC 7946, koordinat `[lon, lat]`, EPSG:4326) |
 | `status.json` | Kesehatan pipeline: status, waktu sukses terakhir, status per feed |
 | `manifest.json` | Daftar partisi bulanan dan jumlah event (dipakai web) |
+| `usgs/YYYY-MM.csv` | Salinan katalog USGS M ≥ 4,5 (kotak wilayah yang sama) yang dipakai laporan bulanan; ditulis oleh `monthly_report.yml`. Domain publik (USGS). |
 
 ## Sumber dan cakupan
 

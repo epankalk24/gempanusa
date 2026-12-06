@@ -14,7 +14,7 @@ Pemantau gempa near-real-time dan laporan seismik bulanan Indonesia, dibangun da
 | 1. Pipeline | ingest BMKG → `data/` tiap 30 menit, validasi, dedup, tes | selesai di PR ini |
 | 2. Pengawas | Apps Script: email bila data basi + cadangan ke Google Drive (`watchdog/`) | kode siap, perlu dipasang manual |
 | 3. Web | peta MapLibre, riwayat & unduh (`web/`), deploy GitHub Pages | kode siap, perlu aktifkan Pages |
-| 5. Laporan | laporan bulanan HTML otomatis + pembanding USGS | berikutnya |
+| 5. Laporan | laporan bulanan HTML otomatis + pembanding USGS (`report/`) | kode siap; laporan pertama butuh 1 bulan data |
 
 ## Arsitektur
 
@@ -50,6 +50,12 @@ Pratinjau lokal: `bash scripts/build_site.sh && python -m http.server -d _site 8
 
 Peta dasar dari OpenFreeMap (gratis, tanpa kunci API); bila tidak tersedia, titik gempa tetap tampil di atas latar polos. MapLibre GL JS 5.24.1 disertakan di `web/vendor/` agar situs tidak bergantung pada CDN.
 
+## Laporan bulanan
+
+`monthly_report.yml` berjalan tanggal 1 pukul 01.00 UTC (08.00 WIB) dan membuat `web/laporan/YYYY-MM/index.html` untuk bulan sebelumnya: ringkasan, statistik magnitudo/kedalaman (USGS M ≥ 4,5), sebaran wilayah dan daftar gempa dirasakan (BMKG), peta, kejadian menonjol, perbandingan dengan bulan sebelumnya, serta sumber dan batasan data. Bila pipeline BMKG mati lebih dari 24 jam dalam bulan itu, laporan memberi catatan cakupan. Bila USGS tidak dapat diakses, laporan tidak ditulis dan Issue dibuka.
+
+Jalankan lokal: `python -m report.build_report --month 2026-12` (tanpa `GITHUB_TOKEN`, cakupan pipeline ditandai "tidak dapat diverifikasi"). Salinan katalog USGS per bulan disimpan di `data/usgs/` agar laporan bisa direproduksi.
+
 ## Data
 
 Lihat [`data/README.md`](data/README.md) untuk kamus kolom, cakupan, dan batasan. Ringkasnya: waktu disimpan dalam UTC (ISO 8601), koordinat EPSG:4326, kedalaman dalam km. Feed BMKG hanya berisi 15 gempa terbaru M ≥ 5,0 dan 15 gempa terbaru yang dirasakan, jadi dataset ini **bukan katalog lengkap**.
@@ -74,11 +80,12 @@ Pakai `--data-dir` saat mencoba lokal agar tidak bentrok dengan `data/` yang di-
 ## Struktur
 
 ```
-.github/workflows/  ingest.yml (cron 30 menit) · tests.yml (pytest di PR)
+.github/workflows/  ingest.yml (cron 30 menit) · pages.yml · monthly_report.yml · tests.yml
 pipeline/           config · fetch · transform · schema · store · status · run
 tests/              tes unit dan end-to-end dengan fixture BMKG asli
 data/               keluaran pipeline (jangan diedit manual)
 watchdog/           Apps Script: pengawas data basi + cadangan Google Drive
+report/             build_report.py, sources.py (USGS, riwayat run), stats.py, templates/
 web/                situs statis (peta, riwayat, laporan) + vendor MapLibre
 scripts/            build_site.sh (rakit situs ke _site/)
 docs/               log keputusan

@@ -33,6 +33,11 @@ Opsi:
 
 ## Keputusan
 
+### 2026-12-06 · Laporan bulanan: periode UTC, USGS untuk frekuensi, tanpa nilai-b
+- **Keputusan:** periode laporan = bulan kalender UTC (sama dengan partisi data); waktu ditampilkan dalam WIB. Statistik frekuensi/kedalaman dari USGS M ≥ 4,5 dalam kotak wilayah yang sama; BMKG hanya untuk gempa dirasakan dan sebaran kode wilayah. Nilai-b dan Mc tidak dihitung.
+- **Alasan:** feed BMKG bukan katalog lengkap (lihat data/README.md). Satu bulan data terlalu sedikit untuk estimasi nilai-b yang stabil.
+- **Dampak:** gempa pada 00.00–06.59 WIB tanggal 1 masuk laporan bulan sebelumnya. Cakupan pipeline dihitung dari riwayat run ingest yang sukses (GitHub API); jeda > 24 jam memberi catatan "tidak lengkap".
+
 ### 2026-12-06 · Simbol peta: warna = kelas kedalaman, ukuran = magnitudo
 - **Keputusan:** menyimpang sedikit dari PRD R5 ("warna dan ukuran berdasarkan magnitudo"). Warna menyatakan kelas kedalaman (dangkal < 70 km `#B83A4B`, menengah 70–300 km `#EDAE49`, dalam > 300 km `#00798C`), ukuran menyatakan magnitudo.
 - **Alasan:** konvensi peta seismisitas (mis. USGS); dua variabel lebih informatif dari satu variabel yang dikodekan dua kali. Syarat PRD "legenda tidak hanya bergantung pada warna" tetap terpenuhi: magnitudo dibaca dari ukuran, kedalaman juga tertulis di daftar dan panel detail.
