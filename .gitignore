@@ -1,0 +1,41 @@
+# --- Kredensial dan rahasia (JANGAN PERNAH di-commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+service_account*.json
+*service-account*.json
+client_secret*.json
+token*.json
+.clasprc.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# --- Notebook & editor ---
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Data sementara ---
+*.tmp
+data/_tmp/

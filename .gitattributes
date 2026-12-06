@@ -1,0 +1,5 @@
+# Pastikan line ending konsisten agar file data tidak berubah hanya karena CRLF/LF
+* text=auto eol=lf
+*.csv text eol=lf
+*.geojson text eol=lf
+*.json text eol=lf

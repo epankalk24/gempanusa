@@ -2,4 +2,75 @@
 
 Pemantau gempa near-real-time dan laporan seismik bulanan Indonesia, dibangun dari data resmi BMKG.
 
-Repositori ini sedang dalam tahap pembangunan awal. Situs ini **bukan sistem peringatan dini**; untuk informasi resmi gunakan [BMKG](https://www.bmkg.go.id/).
+> **Bukan sistem peringatan dini.** Data di sini bisa terlambat dan tidak lengkap. Untuk informasi resmi gunakan [BMKG](https://www.bmkg.go.id/) atau aplikasi InfoBMKG.
+
+**Sumber data: BMKG** (Badan Meteorologi, Klimatologi, dan Geofisika).
+
+## Status
+
+| Fase | Isi | Status |
+|---|---|---|
+| 0. Fondasi | struktur repo, `.gitignore`, lisensi, log keputusan | selesai di PR ini |
+| 1. Pipeline | ingest BMKG → `data/` tiap 30 menit, validasi, dedup, tes | selesai di PR ini |
+| 2. Pengawas | Apps Script: email bila data basi + cadangan ke Google Drive | berikutnya |
+| 3. Web | peta MapLibre, riwayat & unduh, GitHub Pages | berikutnya |
+| 5. Laporan | laporan bulanan HTML otomatis + pembanding USGS | berikutnya |
+
+## Arsitektur
+
+```
+BMKG (autogempa, gempaterkini, gempadirasakan)
+        │  tiap 30 menit
+        ▼
+GitHub Actions: ingest.yml  ── satu-satunya penulis ──►  data/events/YYYY-MM.csv
+  fetch → parse & validasi → gabung antar-feed → upsert     data/latest.geojson
+  → validasi skema → tulis bila berubah → commit            data/status.json
+        │ gagal
+        ▼
+   Issue GitHub (satu per insiden, ditutup otomatis saat pulih)
+```
+
+Prinsip: satu penulis data, gagal secara terlihat (exit non-zero + Issue + `status.json`), idempoten (run ulang tanpa data baru tidak membuat commit), tanpa kredensial di repo. Alasan tiap keputusan ada di [`docs/keputusan.md`](docs/keputusan.md).
+
+## Mengaktifkan jadwal ingest
+
+Jadwal 30 menit **mati secara default**. Ketentuan Penggunaan BMKG mewajibkan izin tertulis untuk "pengemasan ulang" data, dan dataset di repo publik bisa termasuk di dalamnya (rincian di `docs/keputusan.md`, T1). Setelah memutuskan:
+
+Settings → Secrets and variables → Actions → tab **Variables** → New repository variable: `INGEST_ENABLED` = `true`. Izin tulis untuk commit `data/` sudah dideklarasikan di workflow (`permissions: contents: write`), jadi pengaturan izin repo tidak perlu diubah.
+
+Uji sekali secara manual dari tab Actions → *Ingest BMKG* → *Run workflow*. Run manual tidak memerlukan variabel di atas.
+
+## Data
+
+Lihat [`data/README.md`](data/README.md) untuk kamus kolom, cakupan, dan batasan. Ringkasnya: waktu disimpan dalam UTC (ISO 8601), koordinat EPSG:4326, kedalaman dalam km. Feed BMKG hanya berisi 15 gempa terbaru M ≥ 5,0 dan 15 gempa terbaru yang dirasakan, jadi dataset ini **bukan katalog lengkap**.
+
+## Menjalankan secara lokal
+
+Butuh Python 3.12+.
+
+```bash
+git clone https://github.com/epankalk24/gempanusa.git
+cd gempanusa
+python -m venv .venv
+# Windows: .venv\Scripts\activate   |   Linux/macOS: source .venv/bin/activate
+pip install -r requirements-dev.txt
+
+python -m pytest -q                              # tes, tanpa jaringan
+python -m pipeline.run --data-dir ./data_lokal   # ambil data BMKG sungguhan ke folder lain
+```
+
+Pakai `--data-dir` saat mencoba lokal agar tidak bentrok dengan `data/` yang di-commit oleh Actions. Kode keluar 0 berarti sukses (termasuk kegagalan sebagian yang belum melewati 6 jam), 1 berarti gagal.
+
+## Struktur
+
+```
+.github/workflows/  ingest.yml (cron 30 menit) · tests.yml (pytest di PR)
+pipeline/           config · fetch · transform · schema · store · status · run
+tests/              tes unit dan end-to-end dengan fixture BMKG asli
+data/               keluaran pipeline (jangan diedit manual)
+docs/               log keputusan
+```
+
+## Lisensi
+
+Kode: MIT (lihat `LICENSE`). Data: milik BMKG, wajib atribusi; ketentuan redistribusi masih diperiksa (lihat `docs/keputusan.md`, T1). Lisensi MIT tidak berlaku untuk data.
