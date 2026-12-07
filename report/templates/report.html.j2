@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan Gempa {{ label }} — GempaNusa</title>
+  <meta name="description" content="Rekap gempa Indonesia {{ label }}: statistik USGS M≥{{ usgs.min_mag|num }} dan gempa dirasakan BMKG.">
+  <link rel="stylesheet" href="../../vendor/maplibre-gl/maplibre-gl.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    .report h2 { margin-top: 1.6rem; font-size: 1.15rem; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .75rem; }
+    .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: .6rem .75rem; }
+    .kpi .v { font-size: 1.6rem; font-weight: 700; }
+    .kpi .k { font-size: .85rem; color: var(--muted); }
+    .bars { display: grid; grid-template-columns: max-content 1fr max-content; gap: .3rem .6rem; align-items: center; max-width: 640px; }
+    .bar { height: .9rem; background: var(--accent); border-radius: 2px; min-width: 1px; }
+    #rmap { height: 460px; border: 1px solid var(--border); border-radius: 6px; }
+    .note { font-size: .9rem; color: var(--muted); }
+    .warn { background: var(--warn-bg); color: var(--warn-text); padding: .6rem .8rem; border-radius: 6px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1>GempaNusa</h1>
+    <nav aria-label="Navigasi utama">
+      <a href="../../">Peta</a>
+      <a href="../../riwayat.html">Riwayat</a>
+      <a href="../">Laporan bulanan</a>
+    </nav>
+  </header>
+  <p class="disclaimer"><strong>Bukan sistem peringatan dini.</strong> Laporan ini rekap statistik, bukan informasi resmi. Untuk informasi resmi, gunakan <a href="https://www.bmkg.go.id/" rel="noopener">BMKG</a>.</p>
+
+  <main class="page report">
+    <h2 style="margin-top:0;font-size:1.4rem">Laporan Gempa Indonesia — {{ label }}</h2>
+    <p class="note">Periode {{ period }}. Dibangkitkan otomatis {{ generated_at|wib }} ({{ generated_at }}).</p>
+
+    {% if coverage.known and not coverage.complete %}
+    <p class="warn" role="note">Data BMKG bulan ini tidak lengkap: pipeline tidak berjalan selama {{ coverage.max_gap_h|num }} jam berturut-turut (total {{ coverage.gap_hours|num }} jam tanpa run sukses). Angka BMKG di bawah kemungkinan kurang dari kenyataan.</p>
+    {% elif not coverage.known %}
+    <p class="warn" role="note">Cakupan pipeline bulan ini tidak dapat diverifikasi (riwayat run tidak tersedia). Perlakukan angka BMKG sebagai batas bawah.</p>
+    {% endif %}
+
+    <h2>Ringkasan</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="v">{{ usgs.n }}</div><div class="k">Gempa M ≥ {{ usgs.min_mag|num }} (USGS)</div></div>
+      <div class="kpi"><div class="v">{{ usgs.mag.max|num }}</div><div class="k">Magnitudo terbesar (USGS)</div></div>
+      <div class="kpi"><div class="v">{{ bmkg.n_felt }}</div><div class="k">Gempa dirasakan (BMKG, tercatat)</div></div>
+      <div class="kpi"><div class="v">{% if usgs.pct_change is none %}–{% else %}{{ '%+.0f'|format(usgs.pct_change) }}%{% endif %}</div><div class="k">Jumlah USGS vs {{ prev_label }} ({{ usgs.n_prev }})</div></div>
+    </div>
+    <p>
+      {% if usgs.n %}USGS mencatat {{ usgs.n }} gempa M ≥ {{ usgs.min_mag|num }} di kotak wilayah Indonesia pada {{ label }}, dengan median magnitudo {{ usgs.mag.median|num }} dan terbesar M {{ usgs.mag.max|num }}.{% else %}USGS tidak mencatat gempa M ≥ {{ usgs.min_mag|num }} di kotak wilayah Indonesia pada {{ label }}.{% endif %}
+      {{ ' ' }}{% if bmkg.n_felt %}Feed BMKG yang direkam GempaNusa memuat {{ bmkg.n_felt }} gempa yang dirasakan.{% else %}Tidak ada gempa dirasakan yang terekam dari feed BMKG bulan ini.{% endif %}
+    </p>
+
+    <h2>Statistik (USGS, M ≥ {{ usgs.min_mag|num }}, n = {{ usgs.n }})</h2>
+    <h3 style="font-size:1rem">Sebaran magnitudo</h3>
+    <div class="bars" role="table" aria-label="Sebaran magnitudo USGS">
+      {% set mx = usgs.mag_bins|map(attribute='n')|max %}
+      {% for b in usgs.mag_bins %}
+      <span role="cell">M {{ b.label }}</span><span role="cell"><span class="bar" style="display:block;width:{{ (100 * b.n / mx) if mx else 0 }}%"></span></span><span role="cell">{{ b.n }} ({{ b.pct|num(0) }}%)</span>
+      {% endfor %}
+    </div>
+    <h3 style="font-size:1rem">Sebaran kedalaman</h3>
+    <div class="bars" role="table" aria-label="Sebaran kedalaman USGS">
+      {% set mx = usgs.depth_bins|map(attribute='n')|max %}
+      {% for b in usgs.depth_bins %}
+      <span role="cell">{{ b.label }}</span><span role="cell"><span class="bar" style="display:block;width:{{ (100 * b.n / mx) if mx else 0 }}%"></span></span><span role="cell">{{ b.n }} ({{ b.pct|num(0) }}%)</span>
+      {% endfor %}
+    </div>
+    <p class="note">Tipe magnitudo USGS bulan ini: {{ usgs.mag_types|join(', ') or '–' }}. Tipe berbeda (mis. mb dan Mww) tidak sepenuhnya setara.</p>
+
+    <h2>Sebaran wilayah (BMKG, n = {{ bmkg.n }})</h2>
+    {% if bmkg.n %}
+    <div class="bars" role="table" aria-label="Sebaran kode wilayah BMKG">
+      {% set mx = bmkg.provinces|map(attribute='n')|max %}
+      {% for p in bmkg.provinces %}
+      <span role="cell">{{ p.label }}</span><span role="cell"><span class="bar" style="display:block;width:{{ 100 * p.n / mx }}%"></span></span><span role="cell">{{ p.n }}</span>
+      {% endfor %}
+    </div>
+    <p class="note">Kode wilayah diambil dari akhir teks lokasi BMKG (mis. "…-NTT"), menunjuk kota/kabupaten terdekat, bukan lokasi episenter. Teks dengan format lain dihitung "Tidak teridentifikasi".</p>
+    {% else %}
+    <p class="note">Tidak ada data BMKG yang terekam pada periode ini.</p>
+    {% endif %}
+
+    <h2>Peta episenter</h2>
+    <div id="rmap" role="region" aria-label="Peta episenter {{ label }}. Data yang sama tersedia di tabel."></div>
+    <p class="note">Lingkaran berisi: USGS M ≥ {{ usgs.min_mag|num }} (warna = kedalaman: merah dangkal, kuning menengah, teal dalam; ukuran = magnitudo). Cincin tanpa isi: gempa dirasakan menurut BMKG. Peta dasar © OpenStreetMap contributors, OpenFreeMap.</p>
+
+    <h2>Kejadian menonjol</h2>
+    <h3 style="font-size:1rem">Lima gempa terbesar (USGS)</h3>
+    {% if usgs.top %}
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Waktu</th><th scope="col">M</th><th scope="col">Tipe</th><th scope="col">Kedalaman (km)</th><th scope="col">Lokasi (USGS)</th></tr></thead>
+      <tbody>
+      {% for r in usgs.top %}
+        <tr><td>{{ r.origin_time_utc|wib }}</td><td class="num">{{ r.magnitude|num }}</td><td>{{ r.mag_type }}</td><td class="num">{{ r.depth_km|num }}</td><td><a href="{{ r.url }}" rel="noopener">{{ r.place }}</a></td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% else %}<p class="note">Tidak ada.</p>{% endif %}
+
+    <h3 style="font-size:1rem">Gempa dirasakan (BMKG, n = {{ bmkg.n_felt }})</h3>
+    {% if bmkg.felt %}
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Waktu</th><th scope="col">M (BMKG)</th><th scope="col">Kedalaman (km)</th><th scope="col">Wilayah</th><th scope="col">Dirasakan (MMI)</th></tr></thead>
+      <tbody>
+      {% for r in bmkg.felt %}
+        <tr><td>{{ r.origin_time_utc|wib }}</td><td class="num">{{ r.magnitude|num }}</td><td class="num">{{ r.depth_km|num(0) }}</td><td>{{ r.region_text or '–' }}</td><td>{{ r.felt_text }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% else %}<p class="note">Tidak ada gempa dirasakan yang terekam bulan ini.</p>{% endif %}
+
+    <h2>Perbandingan dengan {{ prev_label }}</h2>
+    <p>Jumlah gempa M ≥ {{ usgs.min_mag|num }} (USGS): {{ usgs.n }} pada {{ label }} dibanding {{ usgs.n_prev }} pada {{ prev_label }}{% if usgs.pct_change is not none %} ({{ '%+.0f'|format(usgs.pct_change) }}%){% endif %}.</p>
+    <p class="note">Jumlah gempa bulanan berfluktuasi besar secara alami, terutama bila ada gempa besar beserta susulannya. Selisih dua bulan bukan bukti tren tektonik; perbandingan bermakna memerlukan rentang bertahun-tahun, katalog yang lengkap di atas magnitudo kelengkapan (Mc), dan pemisahan gempa susulan (declustering).</p>
+
+    <h2>Sumber dan batasan data</h2>
+    <ul>
+      <li><strong>USGS</strong> (U.S. Geological Survey), layanan FDSN Event, M ≥ {{ usgs.min_mag|num }}, kotak lintang −11,5…6,5 dan bujur 94,5…141,5 (mencakup sebagian negara tetangga). Dipakai untuk statistik frekuensi. Diambil saat laporan dibuat; USGS dapat merevisi event setelahnya.</li>
+      <li><strong>BMKG</strong>, feed Gempabumi Terbaru, Gempabumi M 5,0+ dan Gempabumi Dirasakan (data.bmkg.go.id) yang direkam GempaNusa tiap 30 menit. Feed ini hanya memuat 15 kejadian terbaru, jadi <strong>bukan katalog lengkap</strong>. Dipakai untuk gempa dirasakan dan dampak. Sumber: BMKG.</li>
+      <li>Magnitudo BMKG dan USGS tidak digabung; tipe dan nilai bisa berbeda untuk gempa yang sama.</li>
+      <li>Cakupan pipeline BMKG: {% if coverage.known %}{{ coverage.n_runs }} run sukses; jeda terpanjang {{ coverage.max_gap_h|num }} jam{% if coverage.complete %} (di bawah ambang 24 jam){% endif %}.{% else %}tidak diketahui.{% endif %}</li>
+      <li>Periode dihitung dalam UTC; waktu kejadian ditampilkan dalam WIB (UTC+7).</li>
+      <li>Nilai-b Gutenberg–Richter dan magnitudo kelengkapan (Mc) tidak dihitung: satu bulan data terlalu sedikit untuk estimasi yang stabil.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sumber data: BMKG (gempa dirasakan) dan USGS (statistik frekuensi). Dibangkitkan oleh <a href="https://github.com/epankalk24/gempanusa" rel="noopener">GempaNusa</a>.</p>
+  </footer>
+
+  <script id="report-data" type="application/json">{{ map_geojson|safe }}</script>
+  <script src="../../vendor/maplibre-gl/maplibre-gl.js"></script>
+  <script>
+  (function () {
+    if (typeof maplibregl === 'undefined') return;
+    var data = JSON.parse(document.getElementById('report-data').textContent);
+    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var blank = { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': dark ? '#1C2127' : '#E9EEF2' } }] };
+    fetch('https://tiles.openfreemap.org/styles/' + (dark ? 'dark' : 'positron'))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(function () { return blank; })
+      .then(function (style) {
+        var map = new maplibregl.Map({ container: 'rmap', style: style, bounds: [[94.5, -11.5], [141.5, 6.5]], fitBoundsOptions: { padding: 20 } });
+        map.on('load', function () {
+          map.resize();
+          map.addSource('r', { type: 'geojson', data: data });
+          var radius = ['interpolate', ['linear'], ['get', 'mag'], 3, 4, 5, 8, 6, 12, 7, 18, 8, 24];
+          map.addLayer({ id: 'usgs', type: 'circle', source: 'r', filter: ['==', ['get', 'src'], 'USGS'],
+            paint: { 'circle-radius': radius, 'circle-opacity': 0.85, 'circle-stroke-width': 1,
+                     'circle-stroke-color': dark ? '#FFFFFF' : '#1E2328',
+                     'circle-color': ['step', ['get', 'depth'], '#B83A4B', 70, '#EDAE49', 300, '#00798C'] } });
+          map.addLayer({ id: 'bmkg', type: 'circle', source: 'r', filter: ['==', ['get', 'src'], 'BMKG'],
+            paint: { 'circle-radius': radius, 'circle-opacity': 0, 'circle-stroke-width': 2.5,
+                     'circle-stroke-color': dark ? '#8DB8DC' : '#30638E' } });
+          ['usgs', 'bmkg'].forEach(function (id) {
+            map.on('click', id, function (e) {
+              new maplibregl.Popup().setLngLat(e.lngLat).setText(e.features[0].properties.label).addTo(map);
+            });
+          });
+        });
+      });
+  })();
+  </script>
+</body>
+</html>

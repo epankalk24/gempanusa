@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GempaNusa — Riwayat Gempa</title>
+  <meta name="description" content="Riwayat gempa dari feed BMKG yang direkam GempaNusa. Bukan sistem peringatan dini.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>GempaNusa</h1>
+    <nav aria-label="Navigasi utama">
+      <a href="./">Peta</a>
+      <a href="riwayat.html" aria-current="page">Riwayat</a>
+      <a href="laporan/">Laporan bulanan</a>
+    </nav>
+    <span class="updated" id="updated" aria-live="polite">Memuat status…</span>
+  </header>
+  <p class="disclaimer"><strong>Bukan sistem peringatan dini.</strong> Data bisa terlambat dan tidak lengkap. Untuk informasi resmi, gunakan <a href="https://www.bmkg.go.id/" rel="noopener">BMKG</a> atau aplikasi InfoBMKG.</p>
+  <p class="banner-stale" id="stale-banner" role="alert" hidden></p>
+
+  <main class="page">
+    <h2 style="margin-top:0">Riwayat gempa</h2>
+    <p class="muted">Semua gempa yang pernah terekam dari feed BMKG sejak pipeline berjalan. Hanya gempa terbaru M ≥ 5,0 dan gempa dirasakan; bukan katalog lengkap, jadi jangan dipakai untuk menghitung frekuensi atau tren tanpa catatan ini.</p>
+
+    <form class="filters" id="filters" aria-label="Filter riwayat">
+      <label>Dari (WIB) <input type="date" id="f-from"></label>
+      <label>Sampai (WIB) <input type="date" id="f-to"></label>
+      <label>Magnitudo minimal
+        <select id="f-mag">
+          <option value="0">Semua</option>
+          <option value="4">≥ 4,0</option>
+          <option value="5">≥ 5,0</option>
+          <option value="6">≥ 6,0</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="f-felt"> Hanya dirasakan</label>
+      <button type="button" id="dl-csv">Unduh CSV</button>
+      <button type="button" id="dl-geojson">Unduh GeoJSON</button>
+    </form>
+    <p class="muted">Unduhan berisi tepat baris yang sesuai filter. Wajib mencantumkan <strong>BMKG</strong> sebagai sumber data saat memakai atau menampilkan ulang data ini.</p>
+    <p id="dl-note" class="muted" hidden>Unduhan dataset sedang ditutup.</p>
+    <p id="summary" aria-live="polite">Memuat data…</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Daftar gempa sesuai filter, terbaru di atas</caption>
+        <thead>
+          <tr>
+            <th scope="col">Waktu (WIB)</th>
+            <th scope="col">M</th>
+            <th scope="col">Kedalaman (km)</th>
+            <th scope="col">Lintang</th>
+            <th scope="col">Bujur</th>
+            <th scope="col">Wilayah</th>
+            <th scope="col">Dirasakan</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sumber data: <strong>BMKG</strong> (Badan Meteorologi, Klimatologi, dan Geofisika) — feed Gempabumi Terbaru, Gempabumi M 5,0+, dan Gempabumi Dirasakan, <a href="https://data.bmkg.go.id/" rel="noopener">data.bmkg.go.id</a>. Diakses otomatis; pembaruan tercatat <span id="footer-updated">–</span>.</p>
+    <p>Waktu disimpan dalam UTC dan ditampilkan dalam WIB (UTC+7). Koordinat EPSG:4326. Kode: <a href="https://github.com/epankalk24/gempanusa" rel="noopener">GitHub</a>.</p>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/riwayat.js"></script>
+</body>
+</html>
