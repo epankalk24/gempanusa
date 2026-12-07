@@ -9,7 +9,7 @@
 
 ## Pasang (±10 menit, sekali)
 
-Pasang **setelah** jadwal ingest diaktifkan (`INGEST_ENABLED`), kalau tidak pengawas akan mengirim email "status.json tidak bisa dibaca".
+Pasang **setelah** PR di-merge dan ingest sudah sekali sukses (ada `data/status.json` di `main`), kalau tidak pengawas akan mengirim email "status.json tidak bisa dibaca".
 
 1. Buka <https://script.google.com> → **New project**, beri nama `GempaNusa Watchdog`.
 2. Salin isi `watchdog/Code.gs` ke `Code.gs` di editor.

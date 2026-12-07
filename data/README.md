@@ -20,7 +20,7 @@ Sumber: feed publik **BMKG** (Badan Meteorologi, Klimatologi, dan Geofisika), `d
 
 Karena itu dataset ini **bukan katalog gempa lengkap**. Gempa kecil yang tidak dirasakan hampir tidak ada, dan gempa yang keluar dari daftar 15 terbaru sebelum pipeline sempat berjalan akan terlewat. Jangan memakainya untuk analisis frekuensi, nilai-b, atau tren tanpa catatan ini. Statistik frekuensi di laporan bulanan memakai katalog USGS sebagai pembanding.
 
-Atribusi wajib: "Sumber data: BMKG". Ketentuan redistribusi dataset BMKG belum dipastikan (lihat `docs/keputusan.md`).
+Atribusi wajib: "Sumber data: BMKG" setiap kali data ini dipakai atau ditampilkan ulang (lihat `docs/keputusan.md`). Akses feed dibatasi BMKG 60 permintaan per menit per IP; pipeline memakai 3 permintaan per 30 menit.
 
 ## Kamus kolom (`events/*.csv`)
 

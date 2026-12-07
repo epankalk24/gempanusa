@@ -25,8 +25,8 @@ permissions:
 
 jobs:
   report:
-    # Gerbang yang sama dengan ingest: laporan memuat daftar gempa dirasakan BMKG.
-    if: github.event_name == 'workflow_dispatch' || vars.INGEST_ENABLED == 'true'
+    # Saklar darurat yang sama dengan ingest (INGEST_ENABLED = false).
+    if: github.event_name == 'workflow_dispatch' || vars.INGEST_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:

@@ -19,8 +19,10 @@ def load_fixture(name: str) -> dict[str, Any]:
 
 
 class FakeResponse:
-    def __init__(self, status_code: int = 200, payload: Any = None, text: str | None = None):
+    def __init__(self, status_code: int = 200, payload: Any = None, text: str | None = None,
+                 headers: dict[str, str] | None = None):
         self.status_code = status_code
+        self.headers = headers or {}
         self._payload = payload
         self._text = text
 

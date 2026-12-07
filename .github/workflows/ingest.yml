@@ -19,12 +19,10 @@ permissions:
 
 jobs:
   ingest:
-    # Gerbang: jadwal otomatis hanya berjalan bila variabel repo
-    # INGEST_ENABLED = true (Settings > Secrets and variables > Actions >
-    # Variables). Run manual (workflow_dispatch) selalu boleh.
-    # Alasan: ketentuan BMKG soal penerbitan ulang data belum dipastikan
-    # (docs/keputusan.md, T1); merge PR tidak otomatis mulai menerbitkan data.
-    if: github.event_name == 'workflow_dispatch' || vars.INGEST_ENABLED == 'true'
+    # Saklar darurat: set variabel repo INGEST_ENABLED = false (Settings >
+    # Secrets and variables > Actions > Variables) untuk menghentikan jadwal
+    # tanpa mengubah kode. Run manual (workflow_dispatch) selalu boleh.
+    if: github.event_name == 'workflow_dispatch' || vars.INGEST_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:

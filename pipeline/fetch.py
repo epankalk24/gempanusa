@@ -61,6 +61,16 @@ def extract_records(payload: Any) -> list[dict[str, Any]]:
     return gempa
 
 
+def _rate_limit_wait(resp: Any, cfg: FetchConfig) -> float:
+    """Lama tunggu setelah HTTP 429: Retry-After (detik) bila ada, dibatasi [min, 60] s."""
+    raw = (getattr(resp, "headers", None) or {}).get("Retry-After")
+    try:
+        wait = float(raw) if raw is not None else cfg.rate_limit_wait_s
+    except ValueError:
+        wait = cfg.rate_limit_wait_s
+    return min(max(wait, cfg.rate_limit_wait_s), 60.0)
+
+
 def fetch_feed(
     name: str,
     url: str,
@@ -80,11 +90,14 @@ def fetch_feed(
 
     for attempt in range(1, cfg.max_attempts + 1):
         retryable = True
+        wait_s: float | None = None
         try:
             resp = http.get(url, headers=headers, timeout=cfg.timeout_s)
             last_status = resp.status_code
             if resp.status_code != 200:
                 retryable = resp.status_code in RETRYABLE_STATUS
+                if resp.status_code == 429:
+                    wait_s = _rate_limit_wait(resp, cfg)
                 raise requests.HTTPError(f"HTTP {resp.status_code}")
             try:
                 payload = resp.json()
@@ -106,7 +119,7 @@ def fetch_feed(
                     name, attempt, cfg.max_attempts, last_error)
         if not retryable or attempt == cfg.max_attempts:
             break
-        sleep(cfg.backoff_base_s * (2 ** (attempt - 1)))
+        sleep(wait_s if wait_s is not None else cfg.backoff_base_s * (2 ** (attempt - 1)))
 
     return FeedResult(name, False, [], last_error, last_status, attempt)
 

@@ -32,13 +32,11 @@ GitHub Actions: ingest.yml  ── satu-satunya penulis ──►  data/events/Y
 
 Prinsip: satu penulis data, gagal secara terlihat (exit non-zero + Issue + `status.json`), idempoten (run ulang tanpa data baru tidak membuat commit), tanpa kredensial di repo. Alasan tiap keputusan ada di [`docs/keputusan.md`](docs/keputusan.md).
 
-## Mengaktifkan jadwal ingest
+## Jadwal dan saklar darurat
 
-Jadwal 30 menit **mati secara default**. Ketentuan Penggunaan BMKG mewajibkan izin tertulis untuk "pengemasan ulang" data, dan dataset di repo publik bisa termasuk di dalamnya (rincian di `docs/keputusan.md`, T1). Setelah memutuskan:
+Setelah merge ke `main`, ingest berjalan tiap 30 menit dan laporan tiap tanggal 1. Untuk menghentikan keduanya tanpa mengubah kode: Settings → Secrets and variables → Actions → tab **Variables** → `INGEST_ENABLED` = `false`. Hapus variabel itu (atau isi `true`) untuk menyalakan lagi. Run manual dari tab Actions selalu bisa.
 
-Settings → Secrets and variables → Actions → tab **Variables** → New repository variable: `INGEST_ENABLED` = `true`. Izin tulis untuk commit `data/` sudah dideklarasikan di workflow (`permissions: contents: write`), jadi pengaturan izin repo tidak perlu diubah.
-
-Uji sekali secara manual dari tab Actions → *Ingest BMKG* → *Run workflow*. Run manual tidak memerlukan variabel di atas.
+Izin tulis untuk commit `data/` sudah dideklarasikan di workflow (`permissions: contents: write`), jadi pengaturan izin repo tidak perlu diubah.
 
 ## Web (GitHub Pages)
 
@@ -93,4 +91,4 @@ docs/               log keputusan
 
 ## Lisensi
 
-Kode: MIT (lihat `LICENSE`). Data: milik BMKG, wajib atribusi; ketentuan redistribusi masih diperiksa (lihat `docs/keputusan.md`, T1). Lisensi MIT tidak berlaku untuk data.
+Kode: MIT (lihat `LICENSE`). Data: milik BMKG; wajib mencantumkan BMKG sebagai sumber data saat memakai atau menampilkan ulang (dasar dan risiko tersisa: `docs/keputusan.md`, keputusan 2026-12-07). Lisensi MIT tidak berlaku untuk data.

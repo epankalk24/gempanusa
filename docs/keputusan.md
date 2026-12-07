@@ -6,14 +6,12 @@ Format: tanggal · keputusan · alasan · dampak. Keputusan terbaru di atas. Ren
 
 | # | Pertanyaan | Memblokir | Catatan |
 |---|---|---|---|
-| T1 | **Ketentuan data BMKG: apakah boleh mengambil feed otomatis dan menerbitkan ulang datanya sebagai dataset publik?** | Ya: jadwal ingest dimatikan (gerbang `INGEST_ENABLED`) sampai diputuskan | Lihat rincian di bawah. |
-
 | T2 | Lisensi kode: MIT dipakai sebagai default di PR fondasi | Tidak | Alternatif: Apache-2.0 (ada klausul paten). Ganti `LICENSE` bila tidak setuju. Lisensi kode tidak berlaku untuk data BMKG. |
 | T3 | Alamat email penerima pengawas | Tidak (Fase 2) | Default: akun Google pemilik skrip. |
 | T4 | Domain kustom atau `*.github.io` | Tidak | |
-| T5 | Logo BMKG di situs | Tidak | Ketentuan BMKG 9.1 menyebut penggunaan logo sesuai ketentuan logo BMKG. Situs saat ini memakai atribusi teks + tautan, tanpa logo, agar tidak terkesan situs resmi BMKG. Pastikan saat meminta izin (T1). |
+| T5 | Logo BMKG di situs | Tidak | Ketentuan BMKG 9.1 menyebut penggunaan logo sesuai ketentuan logo BMKG. Situs saat ini memakai atribusi teks + tautan, tanpa logo, agar tidak terkesan situs resmi BMKG. Bila suatu saat meminta konfirmasi ke BMKG, tanyakan sekalian. |
 
-### Rincian T1 (dibaca 6 Des 2026, belum nasihat hukum)
+### Latar keputusan ketentuan data BMKG (dibaca 6–7 Des 2026, bukan nasihat hukum)
 
 Dua sumber resmi BMKG tidak sepenuhnya sejalan:
 
@@ -26,12 +24,14 @@ Dua sumber resmi BMKG tidak sepenuhnya sejalan:
 
 Tafsir kerja (kemungkinan besar, belum pasti): `data.bmkg.go.id/DataMKG/TEWS` adalah jalur data terbuka yang memang disediakan BMKG untuk aplikasi, jadi pengambilan tiap 30 menit (3 permintaan) wajar dan bukan scraping antarmuka. Yang paling berisiko adalah **9.3**: menyimpan arsip CSV di repo publik dan menyediakan unduhan dataset bisa dianggap "pengemasan ulang".
 
-Opsi:
-1. **Minta izin tertulis BMKG** (rekomendasi) untuk proyek non-komersial ini, lalu aktifkan `INGEST_ENABLED`.
-2. Jalan tanpa izin, tetapi hanya tampilan web dengan atribusi lengkap, tanpa halaman unduh dataset (R6 ditunda).
-3. Jadikan repo privat (data tidak diterbitkan). Konsekuensi: menit Actions privat terbatas (cron 30 menit memakai sebagian besar kuota gratis bulanan) dan GitHub Pages gratis tidak tersedia untuk repo privat di akun Free.
-
 ## Keputusan
+
+### 2026-12-07 · Data BMKG dipakai dan diterbitkan ulang dengan atribusi (keputusan pemilik)
+- **Keputusan:** Refaldy memutuskan BMKG mengizinkan pemakaian data feed gempa selama sumbernya dicantumkan, berdasarkan halaman data gempabumi di data.bmkg.go.id ("Wajib untuk mencantumkan BMKG ... sebagai sumber data dan menampilkannya pada aplikasi/sistem Anda"; batas akses 60 permintaan per menit per IP). Jadwal ingest dan laporan aktif secara default setelah merge; unduhan dataset dibuka.
+- **Penilaian yang dicatat (kemungkinan besar, belum pasti):** halaman data itu menjawab soal akses otomatis (pasal 4.5/8.1 Ketentuan Penggunaan): feed ini memang disediakan untuk mesin, dengan batas akses yang jelas. Halaman itu tidak menyebut penerbitan ulang arsip/dataset, sedangkan pasal 9.3 Ketentuan Penggunaan (8 Juli 2026) meminta izin tertulis untuk "pengemasan ulang". Tampilan di web dengan atribusi hampir pasti sesuai; arsip CSV publik dan unduhan masih berada di area abu-abu dengan risiko rendah–sedang untuk proyek non-komersial.
+- **Mitigasi:** atribusi "Sumber data: BMKG" di setiap halaman, laporan, README, dan file unduhan; saklar darurat `INGEST_ENABLED = false` (variabel repo) menghentikan jadwal; `downloadsEnabled` di `web/js/common.js` menutup unduhan. Opsional dan tidak memblokir: kirim email konfirmasi ke BMKG (Biro Hukum, Humas dan Kerja Sama).
+- **Risiko yang tersisa:** data yang sudah di-commit tetap ada di riwayat git walau file dihapus kemudian; menariknya total butuh penulisan ulang riwayat atau menjadikan repo privat.
+- **Teknis:** 3 permintaan per 30 menit jauh di bawah 60/menit/IP, tetapi runner GitHub memakai IP bersama, jadi HTTP 429 tetap mungkin. Fetch menghormati `Retry-After` dan menunggu minimal 30 detik pada 429.
 
 ### 2026-12-06 · Laporan bulanan: periode UTC, USGS untuk frekuensi, tanpa nilai-b
 - **Keputusan:** periode laporan = bulan kalender UTC (sama dengan partisi data); waktu ditampilkan dalam WIB. Statistik frekuensi/kedalaman dari USGS M ≥ 4,5 dalam kotak wilayah yang sama; BMKG hanya untuk gempa dirasakan dan sebaran kode wilayah. Nilai-b dan Mc tidak dihitung.
@@ -43,8 +43,8 @@ Opsi:
 - **Alasan:** konvensi peta seismisitas (mis. USGS); dua variabel lebih informatif dari satu variabel yang dikodekan dua kali. Syarat PRD "legenda tidak hanya bergantung pada warna" tetap terpenuhi: magnitudo dibaca dari ukuran, kedalaman juga tertulis di daftar dan panel detail.
 - **Dampak:** bila ingin kembali ke PRD, ubah `circle-color` di `web/js/map.js`.
 
-### 2026-12-06 · Unduhan dataset di web ditahan
-- **Keputusan:** tombol unduh CSV/GeoJSON di halaman riwayat nonaktif (`downloadsEnabled: false` di `web/js/common.js`) sampai T1 diputuskan, sesuai PRD (T1 memblokir R6).
+### 2026-12-06 · Unduhan dataset di web ditahan (digantikan 2026-12-07)
+- Tombol unduh sempat nonaktif sampai ketentuan BMKG diputuskan; dibuka setelah keputusan 2026-12-07 di atas.
 
 ### 2026-12-06 · Situs dideploy lewat Actions, dipanggil dari ingest
 - **Keputusan:** `pages.yml` (sumber Pages: GitHub Actions) merakit `web/` + `data/`. `ingest.yml` memanggilnya setelah commit data.

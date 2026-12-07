@@ -38,6 +38,10 @@ class FetchConfig:
     timeout_s: float = 20.0
     max_attempts: int = 3
     backoff_base_s: float = 2.0  # jeda 2 s, 4 s di antara percobaan
+    # BMKG membatasi 60 permintaan/menit/IP. Runner GitHub memakai IP bersama,
+    # jadi HTTP 429 mungkin terjadi walau kita hanya 3 permintaan per run:
+    # tunggu sesuai Retry-After (bila ada), minimal sekian detik, maks 60 s.
+    rate_limit_wait_s: float = 30.0
 
 
 @dataclass(frozen=True)

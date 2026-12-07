@@ -52,6 +52,9 @@
   function toGeoJson(rows) {
     return {
       type: 'FeatureCollection',
+      // Anggota tambahan (foreign member) RFC 7946 untuk atribusi BMKG.
+      attribution: C.attribution,
+      accessed_at: new Date().toISOString(),
       features: rows.map(function (r) {
         var props = {};
         header.forEach(function (h) { if (h !== 'latitude' && h !== 'longitude') props[h] = r[h] === '' ? null : r[h]; });
@@ -70,10 +73,10 @@
       return;
     }
     csvBtn.addEventListener('click', function () {
-      GN.download('gempanusa-bmkg.csv', GN.toCsv(header, filtered()), 'text/csv;charset=utf-8');
+      GN.download('gempanusa-sumber-BMKG.csv', GN.toCsv(header, filtered()), 'text/csv;charset=utf-8');
     });
     geoBtn.addEventListener('click', function () {
-      GN.download('gempanusa-bmkg.geojson', JSON.stringify(toGeoJson(filtered())), 'application/geo+json');
+      GN.download('gempanusa-sumber-BMKG.geojson', JSON.stringify(toGeoJson(filtered())), 'application/geo+json');
     });
   }
 

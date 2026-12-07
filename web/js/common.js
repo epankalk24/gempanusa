@@ -5,9 +5,11 @@
   var CONFIG = {
     dataBase: 'data/',
     staleHours: 6,
-    // Unduhan dataset ditahan sampai ketentuan data BMKG dipastikan
-    // (docs/keputusan.md, T1). Ubah ke true setelah diputuskan.
-    downloadsEnabled: false,
+    // Unduhan dataset (docs/keputusan.md, keputusan 2026-12-07). Ubah ke
+    // false untuk menutup unduhan tanpa menghapus halaman riwayat.
+    downloadsEnabled: true,
+    attribution: 'Sumber data: BMKG (Badan Meteorologi, Klimatologi, dan Geofisika), ' +
+      'https://data.bmkg.go.id/ — diolah GempaNusa. Bukan sistem peringatan dini.',
     bmkgUrl: 'https://www.bmkg.go.id/',
     depthClasses: [
       { key: 'dangkal', label: 'Dangkal (< 70 km)', min: 0, max: 70, color: '#B83A4B', text: '#FFFFFF' },

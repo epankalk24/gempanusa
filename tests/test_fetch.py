@@ -42,3 +42,12 @@ def test_schema_change_is_failure():
     sess = FakeSession({URL: [FakeResponse(200, {"InfoGempa": {"gempa": []}})]})
     res = fetch_feed("x", URL, CFG, sess, sleep=lambda s: None)
     assert not res.ok and "Infogempa" in res.error
+
+
+def test_429_waits_for_rate_limit_window():
+    waits = []
+    sess = FakeSession({URL: [FakeResponse(429, headers={"Retry-After": "45"}), FakeResponse(429),
+                              FakeResponse(200, load_fixture("gempaterkini"))]})
+    res = fetch_feed("x", URL, CFG, sess, sleep=waits.append)
+    assert res.ok
+    assert waits == [45.0, 30.0]  # Retry-After dihormati; tanpa header minimal 30 s
