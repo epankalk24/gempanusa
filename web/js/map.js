@@ -278,8 +278,11 @@
       if (recentVisible > 0 && now - last >= PULSE_FRAME_MS && map.getLayer('recent-pulse')) {
         last = now;
         var t = (now % PULSE_PERIOD_MS) / PULSE_PERIOD_MS;
-        map.setPaintProperty('recent-pulse', 'circle-radius', ['+', radiusExpr(0), 3 + t * 16]);
-        map.setPaintProperty('recent-pulse', 'circle-stroke-opacity', 0.9 * (1 - t));
+        // Hanya properti bernilai tetap (bukan ekspresi data) yang dianimasikan.
+        // Mengubah 'circle-radius' berbasis magnitudo tiap frame memaksa MapLibre
+        // menata ulang sumber data terus-menerus, dan peta dasar tidak pernah tampil.
+        map.setPaintProperty('recent-pulse', 'circle-stroke-width', 1 + t * 10);
+        map.setPaintProperty('recent-pulse', 'circle-stroke-opacity', 0.85 * (1 - t));
       }
       requestAnimationFrame(frame);
     }
@@ -294,13 +297,13 @@
       id: 'recent-pulse', type: 'circle', source: 'events',
       filter: ['>=', ['get', 'origin_time_utc'], recentCutoffIso()],
       paint: {
-        'circle-radius': radiusExpr(6),
+        'circle-radius': radiusExpr(2),
         'circle-color': 'rgba(0,0,0,0)',
         'circle-stroke-width': 2,
         'circle-stroke-color': cssVar('--accent', '#30638E'),
         'circle-stroke-opacity': 0.9
       }
-    });
+    }); // dipasang sebelum 'events' sehingga berada di bawah simbol
     var colorExpr = ['step', ['get', 'depth_km'],
       C.depthClasses[0].color, 70, C.depthClasses[1].color, 300, C.depthClasses[2].color];
     map.addLayer({
