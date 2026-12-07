@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Laporan Gempa {{ label }} — GempaNusa</title>
   <meta name="description" content="Rekap gempa Indonesia {{ label }}: statistik USGS M≥{{ usgs.min_mag|num }} dan gempa dirasakan BMKG.">
+  <script>try{var t=localStorage.getItem('gn-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="stylesheet" href="../../vendor/maplibre-gl/maplibre-gl.css">
   <link rel="stylesheet" href="../../css/style.css">
   <style>
@@ -22,12 +23,13 @@
 </head>
 <body>
   <header class="site-header">
-    <h1>GempaNusa</h1>
+    <h1 class="brand"><a href="../../">Gempa<span>Nusa</span></a></h1>
     <nav aria-label="Navigasi utama">
       <a href="../../">Peta</a>
       <a href="../../riwayat.html">Riwayat</a>
-      <a href="../">Laporan bulanan</a>
+      <a href="../">Laporan</a>
     </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Tema tampilan">Tema</button>
   </header>
   <p class="disclaimer"><strong>Bukan sistem peringatan dini.</strong> Laporan ini rekap statistik, bukan informasi resmi. Untuk informasi resmi, gunakan <a href="https://www.bmkg.go.id/" rel="noopener">BMKG</a>.</p>
 
@@ -133,35 +135,42 @@
 
   <script id="report-data" type="application/json">{{ map_geojson|safe }}</script>
   <script src="../../vendor/maplibre-gl/maplibre-gl.js"></script>
+  <script src="../../js/common.js"></script>
   <script>
   (function () {
     if (typeof maplibregl === 'undefined') return;
     var data = JSON.parse(document.getElementById('report-data').textContent);
-    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var blank = { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': dark ? '#1C2127' : '#E9EEF2' } }] };
-    fetch('https://tiles.openfreemap.org/styles/' + (dark ? 'dark' : 'positron'))
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .catch(function () { return blank; })
-      .then(function (style) {
-        var map = new maplibregl.Map({ container: 'rmap', style: style, bounds: [[94.5, -11.5], [141.5, 6.5]], fitBoundsOptions: { padding: 20 } });
-        map.on('load', function () {
-          map.resize();
-          map.addSource('r', { type: 'geojson', data: data });
-          var radius = ['interpolate', ['linear'], ['get', 'mag'], 3, 4, 5, 8, 6, 12, 7, 18, 8, 24];
-          map.addLayer({ id: 'usgs', type: 'circle', source: 'r', filter: ['==', ['get', 'src'], 'USGS'],
-            paint: { 'circle-radius': radius, 'circle-opacity': 0.85, 'circle-stroke-width': 1,
-                     'circle-stroke-color': dark ? '#FFFFFF' : '#1E2328',
-                     'circle-color': ['step', ['get', 'depth'], '#B83A4B', 70, '#EDAE49', 300, '#00798C'] } });
-          map.addLayer({ id: 'bmkg', type: 'circle', source: 'r', filter: ['==', ['get', 'src'], 'BMKG'],
-            paint: { 'circle-radius': radius, 'circle-opacity': 0, 'circle-stroke-width': 2.5,
-                     'circle-stroke-color': dark ? '#8DB8DC' : '#30638E' } });
-          ['usgs', 'bmkg'].forEach(function (id) {
-            map.on('click', id, function (e) {
-              new maplibregl.Popup().setLngLat(e.lngLat).setText(e.features[0].properties.label).addTo(map);
+    var map = null;
+    function build() {
+      var dark = window.GN ? window.GN.isDark() : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var blank = { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': dark ? '#1A2027' : '#E9EEF2' } }] };
+      fetch('https://tiles.openfreemap.org/styles/' + (dark ? 'dark' : 'positron'))
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .catch(function () { return blank; })
+        .then(function (style) {
+          if (map) map.remove();
+          map = new maplibregl.Map({ container: 'rmap', style: style, bounds: [[94.5, -11.5], [141.5, 6.5]], fitBoundsOptions: { padding: 20 } });
+          map.on('load', function () {
+            map.resize();
+            map.addSource('r', { type: 'geojson', data: data });
+            var radius = ['interpolate', ['linear'], ['get', 'mag'], 3, 4, 5, 8, 6, 12, 7, 18, 8, 24];
+            map.addLayer({ id: 'usgs', type: 'circle', source: 'r', filter: ['==', ['get', 'src'], 'USGS'],
+              paint: { 'circle-radius': radius, 'circle-opacity': 0.85, 'circle-stroke-width': 1,
+                       'circle-stroke-color': dark ? '#FFFFFF' : '#1E2328',
+                       'circle-color': ['step', ['get', 'depth'], '#B83A4B', 70, '#EDAE49', 300, '#00798C'] } });
+            map.addLayer({ id: 'bmkg', type: 'circle', source: 'r', filter: ['==', ['get', 'src'], 'BMKG'],
+              paint: { 'circle-radius': radius, 'circle-opacity': 0, 'circle-stroke-width': 2.5,
+                       'circle-stroke-color': dark ? '#8DB8DC' : '#30638E' } });
+            ['usgs', 'bmkg'].forEach(function (id) {
+              map.on('click', id, function (e) {
+                new maplibregl.Popup().setLngLat(e.lngLat).setText(e.features[0].properties.label).addTo(map);
+              });
             });
           });
         });
-      });
+    }
+    build();
+    document.addEventListener('gn-themechange', build);
   })();
   </script>
 </body>
