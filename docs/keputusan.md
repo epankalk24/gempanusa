@@ -26,6 +26,12 @@ Tafsir kerja (kemungkinan besar, belum pasti): `data.bmkg.go.id/DataMKG/TEWS` ad
 
 ## Keputusan
 
+### 2026-12-07 · Google Sheet sebagai cermin hanya-baca, repo tetap sumber utama (skenario C)
+- **Keputusan:** Refaldy memilih skenario C dari perbandingan tiga skenario (A repo utama, B Google Sheet utama, C repo utama + Sheet cermin). `mirrorToSheet()` di Apps Script menyalin semua `data/events/*.csv` ke Google Sheet `GempaNusa - data gempa (salinan)` di `WorkSpace/Gempa_NearTime` tiap 2 jam.
+- **Alasan:** pemilik lebih terbiasa memeriksa data di Drive. Menjadikan Sheet sebagai penyimpan utama (B) berarti menulis ulang pipeline di JavaScript dan membuka kemungkinan dua penulis data (edit manual, sort tak sengaja), masalah yang sama dengan v1. Dengan C, Sheet hanya jendela baca dan kesalahan di Sheet tidak menular ke data utama.
+- **Aturan:** satu arah (repo → Sheet), tidak pernah dibaca balik. Tab `data`/`info` ditimpa penuh; tab `catatan` tidak disentuh. Sheet tidak ditimpa bila jumlah event menyusut atau ada bulan yang gagal diunduh. Proteksi "peringatan saja", karena pemilik file tidak bisa dikunci total oleh proteksi Sheets.
+- **Dampak:** Sheet bisa tertinggal hingga ±2 jam dari repo. Izin skrip bertambah `spreadsheets`. Kuota Apps Script akun Gmail (runtime pemicu total sekitar 90 menit/hari menurut halaman kuota Google, belum diverifikasi dari teks asli) jauh di atas kebutuhan: 12 sinkron/hari, masing-masing beberapa detik untuk ukuran data ini (perkiraan, belum diukur di Apps Script).
+
 ### 2026-12-07 · Data BMKG dipakai dan diterbitkan ulang dengan atribusi (keputusan pemilik)
 - **Keputusan:** Refaldy memutuskan BMKG mengizinkan pemakaian data feed gempa selama sumbernya dicantumkan, berdasarkan halaman data gempabumi di data.bmkg.go.id ("Wajib untuk mencantumkan BMKG ... sebagai sumber data dan menampilkannya pada aplikasi/sistem Anda"; batas akses 60 permintaan per menit per IP). Jadwal ingest dan laporan aktif secara default setelah merge; unduhan dataset dibuka.
 - **Penilaian yang dicatat (kemungkinan besar, belum pasti):** halaman data itu menjawab soal akses otomatis (pasal 4.5/8.1 Ketentuan Penggunaan): feed ini memang disediakan untuk mesin, dengan batas akses yang jelas. Halaman itu tidak menyebut penerbitan ulang arsip/dataset, sedangkan pasal 9.3 Ketentuan Penggunaan (8 Juli 2026) meminta izin tertulis untuk "pengemasan ulang". Tampilan di web dengan atribusi hampir pasti sesuai; arsip CSV publik dan unduhan masih berada di area abu-abu dengan risiko rendah–sedang untuk proyek non-komersial.

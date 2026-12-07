@@ -10,9 +10,9 @@ Pemantau gempa near-real-time dan laporan seismik bulanan Indonesia, dibangun da
 
 | Fase | Isi | Status |
 |---|---|---|
-| 0. Fondasi | struktur repo, `.gitignore`, lisensi, log keputusan | selesai di PR ini |
-| 1. Pipeline | ingest BMKG → `data/` tiap 30 menit, validasi, dedup, tes | selesai di PR ini |
-| 2. Pengawas | Apps Script: email bila data basi + cadangan ke Google Drive (`watchdog/`) | kode siap, perlu dipasang manual |
+| 0. Fondasi | struktur repo, `.gitignore`, lisensi, log keputusan | selesai (PR #1) |
+| 1. Pipeline | ingest BMKG → `data/` tiap 30 menit, validasi, dedup, tes | selesai (PR #1) |
+| 2. Pengawas | Apps Script: email bila data basi, cadangan ke Google Drive, dan Google Sheet cermin hanya-baca untuk memeriksa data (`watchdog/`) | kode siap, perlu dipasang manual |
 | 3. Web | peta MapLibre, riwayat & unduh (`web/`), deploy GitHub Pages | kode siap, perlu aktifkan Pages |
 | 5. Laporan | laporan bulanan HTML otomatis + pembanding USGS (`report/`) | kode siap; laporan pertama butuh 1 bulan data |
 
@@ -28,7 +28,14 @@ GitHub Actions: ingest.yml  ── satu-satunya penulis ──►  data/events/Y
         │ gagal
         ▼
    Issue GitHub (satu per insiden, ditutup otomatis saat pulih)
+
+Apps Script (akun Google pemilik, hanya membaca repo)
+  ├─ tiap 30 menit: status.json basi > 6 jam → email
+  ├─ tiap hari: salin data/ → My Drive/WorkSpace/Gempa_NearTime/data/
+  └─ tiap 2 jam: data/events/*.csv → Google Sheet "GempaNusa - data gempa (salinan)"
 ```
+
+Repo adalah satu-satunya sumber kebenaran. Google Sheet di Drive hanya cermin untuk memeriksa dan memfilter data dengan mudah; perubahan di Sheet tidak masuk ke data.
 
 Prinsip: satu penulis data, gagal secara terlihat (exit non-zero + Issue + `status.json`), idempoten (run ulang tanpa data baru tidak membuat commit), tanpa kredensial di repo. Alasan tiap keputusan ada di [`docs/keputusan.md`](docs/keputusan.md).
 
