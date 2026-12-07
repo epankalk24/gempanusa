@@ -36,3 +36,32 @@ test('teks tsunami tidak menyamakan "tidak diketahui" dengan "tidak berpotensi"'
 test('format WIB = UTC+7', () => {
   assert.match(GN.formatWib('2026-12-06T17:33:58Z'), /07 Des 2026.*00:33:58 WIB/);
 });
+
+test('placeName merapikan dua format teks wilayah BMKG (tampilan saja)', () => {
+  assert.deepEqual(GN.placeName('Pusat gempa berada di laut 47 km utara Ruteng, Manggarai'),
+    { title: 'Ruteng, Manggarai', sub: 'laut, 47 km utara' });
+  assert.deepEqual(GN.placeName('Pusat gempa berada di 77 km Selatan Bone Bolango'),
+    { title: 'Bone Bolango', sub: '77 km selatan' });
+  assert.deepEqual(GN.placeName('Pusat gempa berada di laut 21 km Barat Daya PulauNumfor'),
+    { title: 'Pulau Numfor', sub: 'laut, 21 km barat daya' });
+  assert.deepEqual(GN.placeName('74 km BaratLaut ROTENDAO-NTT'), { title: 'Rotendao, NTT', sub: '74 km barat laut' });
+  assert.deepEqual(GN.placeName('199 km BaratLaut TAHUNA-KEP.SANGIHE-SULUT'),
+    { title: 'Tahuna, Kep.Sangihe, SULUT', sub: '199 km barat laut' });
+});
+
+test('placeName: teks kosong atau format tak dikenal tidak dibuang', () => {
+  assert.equal(GN.placeName('').title, 'Lokasi tidak disebutkan');
+  assert.equal(GN.placeName(null).title, 'Lokasi tidak disebutkan');
+  assert.deepEqual(GN.placeName('Laut Banda'), { title: 'Laut Banda', sub: '' });
+});
+
+test('dayLabel memakai hari WIB, bukan hari UTC', () => {
+  const now = new Date('2026-12-07T18:00:00Z'); // 8 Des 01.00 WIB
+  assert.equal(GN.dayLabel('2026-12-07T17:30:00Z', now), 'Hari ini');   // 8 Des 00.30 WIB
+  assert.equal(GN.dayLabel('2026-12-07T16:59:00Z', now), 'Kemarin');    // 7 Des 23.59 WIB
+  assert.match(GN.dayLabel('2026-12-05T10:00:00Z', now), /5 Des 2026/);
+});
+
+test('formatWibShort = UTC+7, format ringkas', () => {
+  assert.equal(GN.formatWibShort('2026-12-07T14:51:13Z'), '7 Des, 21.51 WIB');
+});

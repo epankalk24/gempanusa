@@ -5,63 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GempaNusa — Peta Gempa Terkini Indonesia</title>
   <meta name="description" content="Peta gempa 30 hari terakhir di Indonesia dari data BMKG. Bukan sistem peringatan dini.">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1A2027" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('gn-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="page-map">
   <header class="site-header">
-    <h1>GempaNusa</h1>
+    <h1 class="brand"><a href="./">Gempa<span>Nusa</span></a></h1>
     <nav aria-label="Navigasi utama">
       <a href="./" aria-current="page">Peta</a>
       <a href="riwayat.html">Riwayat</a>
-      <a href="laporan/">Laporan bulanan</a>
+      <a href="laporan/">Laporan</a>
     </nav>
     <span class="updated" id="updated" aria-live="polite">Memuat status…</span>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Tema tampilan">Tema</button>
   </header>
   <p class="disclaimer"><strong>Bukan sistem peringatan dini.</strong> Data bisa terlambat dan tidak lengkap. Untuk informasi resmi, gunakan <a href="https://www.bmkg.go.id/" rel="noopener">BMKG</a> atau aplikasi InfoBMKG.</p>
   <p class="banner-stale" id="stale-banner" role="alert" hidden></p>
 
-  <main class="layout-map">
-    <aside class="sidebar" aria-label="Filter dan daftar gempa">
-      <section class="detail" id="detail" hidden aria-live="polite"></section>
+  <main class="map-app">
+    <div class="map-wrap">
+      <div id="map" role="region" aria-label="Peta episenter gempa 30 hari terakhir. Daftar yang sama tersedia di panel gempa."></div>
+      <p class="map-loading" id="map-loading" aria-hidden="true">Memuat peta…</p>
+      <details class="map-legend" id="legend" open>
+        <summary>
+          <span class="legend-dots" aria-hidden="true"><span class="dot dot-dangkal"></span><span class="dot dot-menengah"></span><span class="dot dot-dalam"></span></span>
+          Legenda
+        </summary>
+        <div class="legend-body">
+          <p class="legend-title">Kedalaman</p>
+          <div id="legend-depth"></div>
+          <p class="legend-title">Magnitudo (M)</p>
+          <div id="legend-size" class="legend-sizes"></div>
+          <div class="legend-row" style="margin-top:.45rem"><span class="legend-pulse" aria-hidden="true"></span> Cincin berdenyut = gempa 24 jam terakhir</div>
+          <p class="legend-note">Warna = kedalaman, ukuran = magnitudo. Magnitudo sesuai publikasi BMKG (tipe tidak disebutkan).</p>
+          <p class="legend-note">Sumber: <strong>BMKG</strong> · 30 hari terakhir<br>Diperbarui: <span id="legend-updated">–</span></p>
+        </div>
+      </details>
+    </div>
 
-      <form id="filters" aria-label="Filter gempa">
-        <fieldset>
-          <legend>Magnitudo</legend>
-          <label for="f-mag">Minimal</label>
-          <select id="f-mag">
-            <option value="0">Semua</option>
-            <option value="4">M ≥ 4,0</option>
-            <option value="5">M ≥ 5,0</option>
-            <option value="6">M ≥ 6,0</option>
-          </select>
-        </fieldset>
-        <fieldset id="f-depth">
-          <legend>Kedalaman</legend>
-        </fieldset>
-        <fieldset>
-          <legend>Lainnya</legend>
-          <label><input type="checkbox" id="f-felt"> Hanya yang dirasakan</label>
-          <label><input type="checkbox" id="f-indo"> Hanya kotak wilayah Indonesia</label>
-        </fieldset>
-      </form>
+    <aside class="panel" aria-label="Gempa terbaru, filter, dan daftar gempa">
+      <div class="panel-head">
+        <section class="card latest" id="latest" aria-live="polite">
+          <p class="card-kicker">Gempa terbaru</p>
+          <p class="muted">Memuat data…</p>
+        </section>
+        <section class="card detail" id="detail" hidden aria-live="polite"></section>
 
-      <section class="legend" aria-label="Legenda">
-        <h2 class="sr-only">Legenda</h2>
-        <div id="legend-depth"></div>
-        <div id="legend-size"></div>
-        <p class="note">Warna = kedalaman, ukuran = magnitudo. Magnitudo sesuai publikasi BMKG (tipe tidak disebutkan). 30 hari terakhir.</p>
-      </section>
+        <form class="chips" id="filters" aria-label="Filter gempa">
+          <label class="chip chip-select">
+            <span>Magnitudo</span>
+            <select id="f-mag" aria-label="Magnitudo minimal">
+              <option value="0">semua</option>
+              <option value="4">≥ 4,0</option>
+              <option value="5">≥ 5,0</option>
+              <option value="6">≥ 6,0</option>
+            </select>
+          </label>
+          <span id="f-depth" class="chip-group" role="group" aria-label="Kelas kedalaman"></span>
+          <label class="chip chip-toggle"><input type="checkbox" id="f-felt"> Dirasakan</label>
+          <label class="chip chip-toggle"><input type="checkbox" id="f-indo"> Wilayah Indonesia</label>
+        </form>
+      </div>
 
-      <h2 style="font-size:1rem;margin:.9rem 0 .3rem">Daftar gempa <span id="count" class="muted"></span></h2>
+      <h2 class="list-title">Daftar gempa <span id="count" class="muted"></span></h2>
       <ul class="event-list" id="event-list"></ul>
     </aside>
-    <div id="map" role="region" aria-label="Peta episenter gempa 30 hari terakhir. Daftar yang sama tersedia di panel samping."></div>
   </main>
 
   <footer class="site-footer">
-    <p>Sumber data: <strong>BMKG</strong> (Badan Meteorologi, Klimatologi, dan Geofisika) — feed Gempabumi Terbaru, Gempabumi M 5,0+, dan Gempabumi Dirasakan, <a href="https://data.bmkg.go.id/" rel="noopener">data.bmkg.go.id</a>. Diakses otomatis; pembaruan tercatat <span id="footer-updated">–</span>.</p>
-    <p>Data ini hanya memuat gempa terbaru M ≥ 5,0 dan gempa dirasakan, bukan katalog lengkap. Peta dasar © OpenStreetMap contributors, OpenFreeMap. Kode: <a href="https://github.com/epankalk24/gempanusa" rel="noopener">GitHub</a>.</p>
+    <p>Sumber data: <strong>BMKG</strong> (Badan Meteorologi, Klimatologi, dan Geofisika) — feed Gempabumi Terbaru, Gempabumi M 5,0+, dan Gempabumi Dirasakan, <a href="https://data.bmkg.go.id/" rel="noopener">data.bmkg.go.id</a>. Diakses otomatis; pembaruan tercatat <span id="footer-updated">–</span>.
+    Data ini hanya memuat gempa terbaru M ≥ 5,0 dan gempa dirasakan, bukan katalog lengkap. Peta dasar © OpenStreetMap contributors, OpenFreeMap. Kode: <a href="https://github.com/epankalk24/gempanusa" rel="noopener">GitHub</a>.</p>
   </footer>
 
   <script src="vendor/maplibre-gl/maplibre-gl.js"></script>

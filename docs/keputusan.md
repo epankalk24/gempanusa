@@ -26,6 +26,12 @@ Tafsir kerja (kemungkinan besar, belum pasti): `data.bmkg.go.id/DataMKG/TEWS` ad
 
 ## Keputusan
 
+### 2026-12-07 · Desain web v2: peta penuh + panel melayang (arah A)
+- **Keputusan:** Refaldy memilih arah A dari tiga mockup (A peta penuh, B dasbor, C linimasa; lihat `docs/desain/`). Tambahan atas permintaan pemilik: tombol tema (otomatis/terang/gelap, disimpan di peramban) dan animasi denyut pada simbol gempa 24 jam terakhir. Arah B disimpan sebagai referensi tampilan laporan bulanan.
+- **Alasan:** perubahan kode paling kecil yang memperbaiki masalah utama (daftar gempa terkubur di ponsel, panel samping penuh filter, tidak ada ringkasan gempa terbaru). Dasbor B tidak dipakai di halaman peta karena statistik dari feed yang bukan katalog lengkap mudah disalahartikan.
+- **Tetap:** warna = kelas kedalaman, ukuran = magnitudo, palet data 3 warna, aksen UI satu warna. Cincin denyut memakai warna aksen, bukan warna data baru.
+- **Dampak:** animasi membuat peta digambar ulang ±20 kali per detik selama ada gempa 24 jam yang tampil (dihentikan bila tidak ada, dan dimatikan bila pengguna memilih "kurangi gerakan" di sistemnya). Teks wilayah BMKG dirapikan hanya di tampilan; data asli tidak berubah. Ubah `RECENT_HOURS` di `web/js/map.js` untuk mengganti batas "baru".
+
 ### 2026-12-07 · Google Sheet sebagai cermin hanya-baca, repo tetap sumber utama (skenario C)
 - **Keputusan:** Refaldy memilih skenario C dari perbandingan tiga skenario (A repo utama, B Google Sheet utama, C repo utama + Sheet cermin). `mirrorToSheet()` di Apps Script menyalin semua `data/events/*.csv` ke Google Sheet `GempaNusa - data gempa (salinan)` di `WorkSpace/Gempa_NearTime` tiap 2 jam.
 - **Alasan:** pemilik lebih terbiasa memeriksa data di Drive. Menjadikan Sheet sebagai penyimpan utama (B) berarti menulis ulang pipeline di JavaScript dan membuka kemungkinan dua penulis data (edit manual, sort tak sengaja), masalah yang sama dengan v1. Dengan C, Sheet hanya jendela baca dan kesalahan di Sheet tidak menular ke data utama.

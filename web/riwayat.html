@@ -5,17 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GempaNusa — Riwayat Gempa</title>
   <meta name="description" content="Riwayat gempa dari feed BMKG yang direkam GempaNusa. Bukan sistem peringatan dini.">
+  <script>try{var t=localStorage.getItem('gn-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
-    <h1>GempaNusa</h1>
+    <h1 class="brand"><a href="./">Gempa<span>Nusa</span></a></h1>
     <nav aria-label="Navigasi utama">
       <a href="./">Peta</a>
       <a href="riwayat.html" aria-current="page">Riwayat</a>
-      <a href="laporan/">Laporan bulanan</a>
+      <a href="laporan/">Laporan</a>
     </nav>
     <span class="updated" id="updated" aria-live="polite">Memuat status…</span>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Tema tampilan">Tema</button>
   </header>
   <p class="disclaimer"><strong>Bukan sistem peringatan dini.</strong> Data bisa terlambat dan tidak lengkap. Untuk informasi resmi, gunakan <a href="https://www.bmkg.go.id/" rel="noopener">BMKG</a> atau aplikasi InfoBMKG.</p>
   <p class="banner-stale" id="stale-banner" role="alert" hidden></p>
