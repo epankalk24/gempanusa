@@ -1,0 +1,707 @@
+{
+ "features": [
+  {
+   "geometry": {
+    "coordinates": [
+     120.61,
+     -8.22
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-d3618f2df18f2c06",
+   "properties": {
+    "depth_km": 7.0,
+    "event_id": "bmkg-d3618f2df18f2c06",
+    "felt_text": "III Kab. Manggarai",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 4.5,
+    "origin_time_utc": "2026-12-07T14:51:13Z",
+    "region_text": "Pusat gempa berada di laut 47 km utara Ruteng, Manggarai",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     123.12,
+     -0.16
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-061ead8da8d05de3",
+   "properties": {
+    "depth_km": 95.0,
+    "event_id": "bmkg-061ead8da8d05de3",
+    "felt_text": "II Kota Gorontalo, II Bone Bolango",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 4.7,
+    "origin_time_utc": "2026-12-07T07:10:25Z",
+    "region_text": "Pusat gempa berada di 77 km Selatan Bone Bolango",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     134.64,
+     -1.05
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-f1408c70cba305a4",
+   "properties": {
+    "depth_km": 11.0,
+    "event_id": "bmkg-f1408c70cba305a4",
+    "felt_text": "II Kab. Biak Numfor",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 4.3,
+    "origin_time_utc": "2026-12-07T00:49:06Z",
+    "region_text": "Pusat gempa berada di laut 21 km Barat Daya PulauNumfor",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     122.57,
+     -10.36
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-55f0c3b8ade09251",
+   "properties": {
+    "depth_km": 28.0,
+    "event_id": "bmkg-55f0c3b8ade09251",
+    "felt_text": null,
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 5.3,
+    "origin_time_utc": "2026-12-06T17:33:58Z",
+    "region_text": "74 km BaratLaut ROTENDAO-NTT",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     113.07,
+     -6.25
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-623159cff21e8b2c",
+   "properties": {
+    "depth_km": 595.0,
+    "event_id": "bmkg-623159cff21e8b2c",
+    "felt_text": "III Kab. Badung, II Kota Denpasar",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 5.1,
+    "origin_time_utc": "2026-12-06T06:03:18Z",
+    "region_text": "89 km TimurLaut BANGKALAN-JATIM",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini;gempadirasakan",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     120.67,
+     -8.07
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-099e309b4321c800",
+   "properties": {
+    "depth_km": 3.0,
+    "event_id": "bmkg-099e309b4321c800",
+    "felt_text": "II Kab. Manggarai",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 3.9,
+    "origin_time_utc": "2026-12-05T11:50:26Z",
+    "region_text": "Pusat gempa berada di laut 65 km utara Ruteng-Manggarai",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     101.96,
+     -4.32
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-7040ce831b0fdb2d",
+   "properties": {
+    "depth_km": 25.0,
+    "event_id": "bmkg-7040ce831b0fdb2d",
+    "felt_text": "II - III Kota Bengkulu, I-II Bengkulu Utara",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 4.4,
+    "origin_time_utc": "2026-12-04T10:07:59Z",
+    "region_text": "Pusat gempa berada di laut 73 km barat Seluma",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     120.49,
+     -8.17
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-ea33a621674a8873",
+   "properties": {
+    "depth_km": 5.0,
+    "event_id": "bmkg-ea33a621674a8873",
+    "felt_text": "II-III Kab. Manggarai",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 4.1,
+    "origin_time_utc": "2026-12-04T10:00:59Z",
+    "region_text": "Pusat gempa berada di laut 49 km utara Ruteng, Manggarai",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     116.06,
+     -8.52
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-ad68916c4bc762db",
+   "properties": {
+    "depth_km": 14.0,
+    "event_id": "bmkg-ad68916c4bc762db",
+    "felt_text": "III Mataram, II - III Kab. Lombok Barat",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 3.0,
+    "origin_time_utc": "2026-12-04T02:18:12Z",
+    "region_text": "Pusat gempa berada di laut 20 km barat laut Lombok Barat",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     116.04,
+     -8.54
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-c5f5115cced48174",
+   "properties": {
+    "depth_km": 11.0,
+    "event_id": "bmkg-c5f5115cced48174",
+    "felt_text": "III Mataram, II - III Kab. Lombok Barat, II - III Kab. Lombok Tengah",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 3.2,
+    "origin_time_utc": "2026-12-04T01:32:59Z",
+    "region_text": "Pusat gempa berada di laut 19 km barat laut Lombok Barat",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     115.2,
+     -9.39
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-6dd742b0fedeabce",
+   "properties": {
+    "depth_km": 20.0,
+    "event_id": "bmkg-6dd742b0fedeabce",
+    "felt_text": "II Kuta, II Denpasar",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 4.4,
+    "origin_time_utc": "2026-12-03T12:03:16Z",
+    "region_text": "Pusat gempa berada di laut 66 km selatan Kuta Selatan",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     121.4,
+     -8.37
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-b81b35a35913f926",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-b81b35a35913f926",
+    "felt_text": "IV Kab. Ende, IV Kab. Sikka, III-IV Kab. Manggarai Timur, III-IV kab. Ngada, II Kab. Sumba Timur, III-IV Kab. Manggarai",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 5.5,
+    "origin_time_utc": "2026-12-03T11:32:10Z",
+    "region_text": "35 km TimurLaut MBAY-NAGEKEO-NTT",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini;gempadirasakan",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     120.83,
+     -8.22
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-ee1baa7b0a51f872",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-ee1baa7b0a51f872",
+    "felt_text": "II-III Kab. Manggarai",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 4.1,
+    "origin_time_utc": "2026-12-02T22:38:56Z",
+    "region_text": "Pusat gempa berada di laut 60 km Timur Laut RUTENG-MANGGARAI",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     140.63,
+     -2.53
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-683f670c5a7f1191",
+   "properties": {
+    "depth_km": 14.0,
+    "event_id": "bmkg-683f670c5a7f1191",
+    "felt_text": "II - III Kota Jayapura, II - III Kab. Jayapura",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 3.5,
+    "origin_time_utc": "2026-12-02T20:20:38Z",
+    "region_text": "Pusat gempa berada di darat 8 km barat laut Kota Jayapura",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     126.91,
+     3.05
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-546b367553cec3e3",
+   "properties": {
+    "depth_km": 80.0,
+    "event_id": "bmkg-546b367553cec3e3",
+    "felt_text": null,
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 5.2,
+    "origin_time_utc": "2026-12-02T20:07:16Z",
+    "region_text": "108 km Tenggara MELONGUANE-SULUT",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     121.34,
+     -8.33
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-591114ad62675676",
+   "properties": {
+    "depth_km": 7.0,
+    "event_id": "bmkg-591114ad62675676",
+    "felt_text": "II - III Kab. Nagekeo, II Manggarai",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 4.0,
+    "origin_time_utc": "2026-12-02T19:44:45Z",
+    "region_text": "Pusat gempa berada di laut 39 km utara Mbay-Nagekeo",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     99.71,
+     -0.76
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-0877f227792c2076",
+   "properties": {
+    "depth_km": 55.0,
+    "event_id": "bmkg-0877f227792c2076",
+    "felt_text": "III Kota Padang, III Padang Panjang, III Bukittinggi, III Pasaman, III Bonjol, III Painan",
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 5.5,
+    "origin_time_utc": "2026-12-02T13:17:44Z",
+    "region_text": "49 km BaratDaya PARIAMAN-SUMBAR",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini;gempadirasakan",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     124.09,
+     0.1
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-2daa9bfe6ae60fdd",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-2daa9bfe6ae60fdd",
+    "felt_text": null,
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 5.1,
+    "origin_time_utc": "2026-11-29T15:18:57Z",
+    "region_text": "32 km Tenggara BOLAANGUKI-BOLSEL-SULUT",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     126.76,
+     3.0
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-edb1a4f25a016425",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-edb1a4f25a016425",
+    "felt_text": null,
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 5.2,
+    "origin_time_utc": "2026-11-29T01:30:49Z",
+    "region_text": "111 km Tenggara MELONGUANE-SULUT",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     126.81,
+     2.98
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-80536ac113fe0115",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-80536ac113fe0115",
+    "felt_text": null,
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 5.1,
+    "origin_time_utc": "2026-11-28T21:03:26Z",
+    "region_text": "114 km Tenggara MELONGUANE-SULUT",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     117.26,
+     -10.79
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-66b60aaa4ed5b14b",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-66b60aaa4ed5b14b",
+    "felt_text": null,
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 5.6,
+    "origin_time_utc": "2026-11-26T09:08:39Z",
+    "region_text": "230 km Tenggara SUMBAWABARAT-NTB",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     123.08,
+     -0.43
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-153078c913788a57",
+   "properties": {
+    "depth_km": 56.0,
+    "event_id": "bmkg-153078c913788a57",
+    "felt_text": null,
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 5.5,
+    "origin_time_utc": "2026-11-25T12:08:11Z",
+    "region_text": "56 km TimurLaut PULAUPUAH-SULTENG",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     131.96,
+     1.44
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-5a006e1fef995cfd",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-5a006e1fef995cfd",
+    "felt_text": null,
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 5.3,
+    "origin_time_utc": "2026-11-23T11:24:32Z",
+    "region_text": "241 km TimurLaut RAJAAMPAT-PAPUABRTDY",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     128.38,
+     -7.63
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-fb56be36d4cdfd24",
+   "properties": {
+    "depth_km": 141.0,
+    "event_id": "bmkg-fb56be36d4cdfd24",
+    "felt_text": null,
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 5.4,
+    "origin_time_utc": "2026-11-23T07:36:24Z",
+    "region_text": "87 km TimurLaut MALUKUBRTDAYA",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     126.57,
+     3.12
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-5217b8253836ac8e",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-5217b8253836ac8e",
+    "felt_text": null,
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 5.4,
+    "origin_time_utc": "2026-11-22T07:54:39Z",
+    "region_text": "98 km BaratDaya MELONGUANE-SULUT",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     127.51,
+     -7.88
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-6e0d139b646e4e6b",
+   "properties": {
+    "depth_km": 125.0,
+    "event_id": "bmkg-6e0d139b646e4e6b",
+    "felt_text": null,
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 7.2,
+    "origin_time_utc": "2026-11-21T09:42:11Z",
+    "region_text": "43 km BaratLaut MALUKUBRTDAYA",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     125.21,
+     5.38
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-70dfc91b516c4769",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-70dfc91b516c4769",
+    "felt_text": null,
+    "first_seen_at": "2026-12-07T16:03:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-07T16:03:59Z",
+    "mag_type": "M",
+    "magnitude": 5.2,
+    "origin_time_utc": "2026-11-20T13:09:01Z",
+    "region_text": "199 km BaratLaut TAHUNA-KEP.SANGIHE-SULUT",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  }
+ ],
+ "type": "FeatureCollection"
+}

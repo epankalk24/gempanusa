@@ -1,0 +1,43 @@
+{
+ "counts": {
+  "events_last_30d": 27,
+  "events_total": 27
+ },
+ "coverage_note": "Gabungan feed BMKG autogempa (1 terbaru), gempaterkini (15 terbaru M>=5,0) dan gempadirasakan (15 terbaru dirasakan). Bukan katalog lengkap.",
+ "disclaimer": "Data turunan dari feed publik BMKG (bukan katalog lengkap). Bukan sistem peringatan dini; rujuk BMKG untuk informasi resmi.",
+ "feeds": {
+  "autogempa": {
+   "error": null,
+   "failing_since": null,
+   "http_status": 200,
+   "last_ok_at": "2026-12-07T16:03:59Z",
+   "n_records": 1,
+   "n_rejected": 0,
+   "ok": true
+  },
+  "gempadirasakan": {
+   "error": null,
+   "failing_since": null,
+   "http_status": 200,
+   "last_ok_at": "2026-12-07T16:03:59Z",
+   "n_records": 15,
+   "n_rejected": 0,
+   "ok": true
+  },
+  "gempaterkini": {
+   "error": null,
+   "failing_since": null,
+   "http_status": 200,
+   "last_ok_at": "2026-12-07T16:03:59Z",
+   "n_records": 15,
+   "n_rejected": 0,
+   "ok": true
+  }
+ },
+ "last_data_change_at": "2026-12-07T16:03:59Z",
+ "last_run_at": "2026-12-07T16:03:59Z",
+ "last_success_at": "2026-12-07T16:03:59Z",
+ "message": null,
+ "schema_version": 1,
+ "status": "ok"
+}
