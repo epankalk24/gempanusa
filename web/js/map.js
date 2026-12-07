@@ -58,6 +58,11 @@
       });
   }
 
+  /** Ruang yang tertutup panel melayang (desktop), agar titik tidak tersembunyi di baliknya. */
+  function mapPadding() {
+    return NARROW.matches ? 8 : { top: 20, bottom: 20, left: 400, right: 20 };
+  }
+
   function cssVar(name, fallback) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
   }
@@ -132,7 +137,8 @@
     });
     document.getElementById('filters').addEventListener('change', applyFilter);
     // Di layar sempit legenda dilipat agar tidak menutupi peta.
-    if (NARROW.matches) document.getElementById('legend').removeAttribute('open');
+    // Di layar laptop kecil legenda terbuka menutupi Indonesia timur, jadi ikut dilipat.
+    if (NARROW.matches || window.innerWidth < 1280) document.getElementById('legend').removeAttribute('open');
   }
 
   function magBadge(p, extraClass) {
@@ -254,7 +260,7 @@
     box.hidden = false;
     document.getElementById('latest').hidden = true;
     setSelected(p.event_id);
-    if (fly && map) map.flyTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 6) });
+    if (fly && map) map.flyTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 6), padding: mapPadding() });
     if (fly && NARROW.matches) document.querySelector('.map-wrap').scrollIntoView({ block: 'start', behavior: 'smooth' });
     if (!fly && NARROW.matches) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
@@ -381,7 +387,7 @@
     loadStyle().then(function (style) {
       map = new maplibregl.Map({
         container: 'map', style: style, bounds: INDONESIA_BOUNDS,
-        fitBoundsOptions: { padding: NARROW.matches ? 8 : { top: 20, bottom: 20, left: 400, right: 20 } },
+        fitBoundsOptions: { padding: mapPadding() },
         attributionControl: { compact: true }
       });
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');

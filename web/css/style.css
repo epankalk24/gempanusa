@@ -251,10 +251,11 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   .panel {
     position: absolute; z-index: 3; left: 14px; top: 14px; bottom: 14px; width: 370px;
     display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius);
-    box-shadow: var(--shadow); overflow: hidden; padding: .8rem .8rem 0;
+    box-shadow: var(--shadow); overflow-y: auto; overscroll-behavior: contain; padding: .8rem .8rem .6rem;
   }
   .panel-head { flex: none; }
-  .panel .event-list { flex: 1 1 auto; overflow-y: auto; min-height: 120px; padding-bottom: .6rem; margin: 0 -.3rem; padding-left: .3rem; padding-right: .3rem; }
+  /* Judul daftar menempel saat panel digulir. */
+  .panel .list-title { position: sticky; top: 0; margin-top: 0; z-index: 1; background: var(--panel); }
   .map-legend { right: 14px; bottom: 34px; width: 240px; }
   body.page-map .site-footer { padding: .35rem 1.1rem; font-size: .76rem; }
 }
