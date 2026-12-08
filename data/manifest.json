@@ -1,6 +1,11 @@
 {
  "partitions": [
   {
+   "file": "events/2026-10.csv",
+   "month": "2026-10",
+   "n_events": 14
+  },
+  {
    "file": "events/2026-11.csv",
    "month": "2026-11",
    "n_events": 10
@@ -8,7 +13,7 @@
   {
    "file": "events/2026-12.csv",
    "month": "2026-12",
-   "n_events": 17
+   "n_events": 19
   }
  ]
 }

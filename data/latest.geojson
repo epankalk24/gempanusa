@@ -3,6 +3,58 @@
   {
    "geometry": {
     "coordinates": [
+     116.69,
+     -8.32
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-cf7a2c69bf34c913",
+   "properties": {
+    "depth_km": 11.0,
+    "event_id": "bmkg-cf7a2c69bf34c913",
+    "felt_text": "III Lombok Timur",
+    "first_seen_at": "2026-12-08T04:57:36Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-08T04:57:36Z",
+    "mag_type": "M",
+    "magnitude": 3.7,
+    "origin_time_utc": "2026-12-08T04:06:51Z",
+    "region_text": "Pusat gempa berada di laut 27 km barat laut Pulau Panjang",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     116.69,
+     -8.26
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-f7f594faa7bef2aa",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-f7f594faa7bef2aa",
+    "felt_text": "III Kab. Lombok Utara, III Kab. Lombok Timur, III Kota Mataram, III Kab. Lombok Barat, III Kab. Sumbawa Barat, III Kab. Sumbawa, II-III Kab. Lombok Tengah, II-III Bima",
+    "first_seen_at": "2026-12-08T04:57:36Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-08T04:57:36Z",
+    "mag_type": "M",
+    "magnitude": 5.3,
+    "origin_time_utc": "2026-12-08T01:03:46Z",
+    "region_text": "31 km BaratLaut PULAUPANJANG-NTB",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini;gempadirasakan",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      120.61,
      -8.22
     ],
