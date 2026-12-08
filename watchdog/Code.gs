@@ -5,6 +5,10 @@
  *   1. checkStaleness(): tiap 30 menit membaca data/status.json dari GitHub
  *      dan mengirim email bila data basi > STALE_HOURS (maks. 1 email per
  *      ALERT_INTERVAL_HOURS), serta email "pulih" sekali setelah normal.
+ *      Bila Script Property GITHUB_TOKEN dipasang, sebelum itu ia juga menjadi
+ *      PEMICU CADANGAN: bila workflow ingest tidak berjalan selama
+ *      KICK_AFTER_MINUTES (jadwal cron GitHub terlambat/terlewat), skrip
+ *      memicu run lewat workflow_dispatch. Penulisan data tetap oleh Actions.
  *   2. backupToDrive(): tiap hari mengunduh file data/ dari GitHub (repo publik,
  *      tanpa token) dan menyalinnya ke My Drive/WorkSpace/Gempa_NearTime/data.
  *      File CSV tidak akan ditimpa bila jumlah barisnya MENYUSUT (dataset
@@ -15,7 +19,9 @@
  *      balik. Tab "catatan" milik pengguna tidak pernah disentuh.
  *
  * Konfigurasi lewat Script Properties (Project Settings > Script Properties);
- * semua opsional, nilai default ada di DEFAULTS. Tidak ada kredensial di sini.
+ * semua opsional, nilai default ada di DEFAULTS. Tidak ada kredensial di kode:
+ * token GitHub (GITHUB_TOKEN, fine-grained, hanya repo ini, izin Actions
+ * read/write) disimpan di Script Properties dan tidak pernah dicetak ke log.
  */
 
 var DEFAULTS = {
@@ -26,8 +32,15 @@ var DEFAULTS = {
   DRIVE_PATH: 'WorkSpace/Gempa_NearTime',
   BACKUP_START_MONTH: '2026-12',
   ALERT_EMAIL: '', // kosong = email pemilik skrip
-  MIRROR_SHEET_NAME: 'GempaNusa - data gempa (salinan)'
+  MIRROR_SHEET_NAME: 'GempaNusa - data gempa (salinan)',
+  // Pemicu cadangan (aktif hanya bila Script Property GITHUB_TOKEN ada).
+  WORKFLOW_FILE: 'ingest.yml',
+  KICK_AFTER_MINUTES: '50',         // > 1 slot cron 30 menit + toleransi terlambat
+  KICK_MIN_INTERVAL_MINUTES: '25'   // jangan memicu lebih sering dari ini
 };
+
+// Status run GitHub Actions yang berarti run masih berjalan/menunggu.
+var RUN_ACTIVE_STATUSES = ['queued', 'in_progress', 'waiting', 'requested', 'pending'];
 
 // Tab di Sheet cermin. DATA dan INFO ditimpa tiap sinkron; NOTES milik pengguna.
 var MIRROR_TABS = { DATA: 'data', INFO: 'info', NOTES: 'catatan' };
@@ -47,6 +60,8 @@ function getConfig_() {
   });
   cfg.STALE_HOURS = Number(cfg.STALE_HOURS);
   cfg.ALERT_INTERVAL_HOURS = Number(cfg.ALERT_INTERVAL_HOURS);
+  cfg.KICK_AFTER_MINUTES = Number(cfg.KICK_AFTER_MINUTES);
+  cfg.KICK_MIN_INTERVAL_MINUTES = Number(cfg.KICK_MIN_INTERVAL_MINUTES);
   return cfg;
 }
 
@@ -106,6 +121,41 @@ function decideAlert(healthy, lastAlertAt, now, intervalHours) {
   if (!lastAlertAt) return 'alert';
   var since = (now.getTime() - new Date(lastAlertAt).getTime()) / 3600000;
   return since >= intervalHours ? 'alert' : 'none';
+}
+
+/**
+ * Putuskan apakah pengawas perlu memicu workflow ingest (pemicu cadangan).
+ * Dipicu hanya bila run TERAKHIR (jenis apa pun: jadwal, manual, pengawas)
+ * dibuat lebih dari kickAfterMin menit lalu dan tidak sedang berjalan, dan
+ * pemicuan terakhir sudah lebih dari minIntervalMin menit lalu. Bila cron
+ * GitHub berjalan normal, fungsi ini tidak pernah memicu apa pun.
+ * @param {?{status: string, created_at: string}} latestRun  null = belum ada run
+ * @param {Date} now
+ * @param {number} kickAfterMin
+ * @param {?string} lastKickAt  ISO waktu pemicuan terakhir oleh pengawas
+ * @param {number} minIntervalMin
+ * @return {{kick: boolean, reason: string}}
+ */
+function decideKick(latestRun, now, kickAfterMin, lastKickAt, minIntervalMin) {
+  if (lastKickAt) {
+    var sinceKick = (now.getTime() - new Date(lastKickAt).getTime()) / 60000;
+    if (sinceKick >= 0 && sinceKick < minIntervalMin) {
+      return { kick: false, reason: 'baru memicu ' + Math.round(sinceKick) + ' menit lalu' };
+    }
+  }
+  if (!latestRun) return { kick: true, reason: 'belum ada run ingest sama sekali' };
+  var created = new Date(latestRun.created_at);
+  if (isNaN(created.getTime())) {
+    return { kick: false, reason: 'created_at run tidak valid: ' + latestRun.created_at };
+  }
+  var ageMin = (now.getTime() - created.getTime()) / 60000;
+  if (RUN_ACTIVE_STATUSES.indexOf(latestRun.status) >= 0) {
+    return { kick: false, reason: 'run sedang ' + latestRun.status + ' (dibuat ' + Math.round(ageMin) + ' menit lalu)' };
+  }
+  if (ageMin < kickAfterMin) {
+    return { kick: false, reason: 'run terakhir ' + Math.round(ageMin) + ' menit lalu (normal)' };
+  }
+  return { kick: true, reason: 'tidak ada run selama ' + Math.round(ageMin) + ' menit (jadwal GitHub terlewat)' };
 }
 
 /** Jumlah baris data CSV (tanpa header), mengabaikan baris kosong di akhir. */
@@ -252,10 +302,78 @@ function fetchText_(url) {
   return resp.getContentText('UTF-8');
 }
 
+function githubApi_(token, method, path, payload) {
+  var opts = {
+    method: method,
+    muteHttpExceptions: true,
+    headers: {
+      Authorization: 'Bearer ' + token,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    }
+  };
+  if (payload) {
+    opts.contentType = 'application/json';
+    opts.payload = JSON.stringify(payload);
+  }
+  var resp = UrlFetchApp.fetch('https://api.github.com' + path, opts);
+  return { code: resp.getResponseCode(), text: resp.getContentText('UTF-8') };
+}
+
+/**
+ * Pemicu cadangan: picu workflow ingest bila jadwal GitHub terlewat.
+ * @return {{note: string, problem: ?string}}  problem diisi bila token/API bermasalah
+ */
+function kickIngestIfIdle_(cfg, props, now) {
+  var token = props.getProperty('GITHUB_TOKEN');
+  if (!token) return { note: 'pemicu cadangan nonaktif (GITHUB_TOKEN belum dipasang)', problem: null };
+
+  var wf = '/repos/' + cfg.REPO + '/actions/workflows/' + cfg.WORKFLOW_FILE;
+  var r = githubApi_(token, 'get', wf + '/runs?per_page=1&branch=' + encodeURIComponent(cfg.BRANCH));
+  if (r.code !== 200) {
+    return { note: 'gagal membaca daftar run', problem: 'GitHub API HTTP ' + r.code + ' saat membaca run ingest' +
+      (r.code === 401 || r.code === 403 ? ' (token kedaluwarsa, dicabut, atau izinnya kurang)' : '') };
+  }
+  var runs = JSON.parse(r.text).workflow_runs || [];
+  var d = decideKick(runs.length ? runs[0] : null, now, cfg.KICK_AFTER_MINUTES,
+                     props.getProperty('LAST_KICK_AT'), cfg.KICK_MIN_INTERVAL_MINUTES);
+  if (!d.kick) return { note: 'tidak memicu: ' + d.reason, problem: null };
+
+  var k = githubApi_(token, 'post', wf + '/dispatches', { ref: cfg.BRANCH, inputs: { source: 'watchdog' } });
+  if (k.code !== 204) {
+    return { note: 'gagal memicu', problem: 'workflow_dispatch ditolak HTTP ' + k.code + ': ' + k.text.slice(0, 200) };
+  }
+  props.setProperty('LAST_KICK_AT', now.toISOString());
+  var countKey = 'KICK_COUNT_' + now.toISOString().slice(0, 7);
+  props.setProperty(countKey, String(Number(props.getProperty(countKey) || 0) + 1));
+  return { note: 'MEMICU ingest: ' + d.reason, problem: null };
+}
+
 function checkStaleness() {
   var cfg = getConfig_();
   var props = PropertiesService.getScriptProperties();
   var now = new Date();
+
+  // 1) Pemicu cadangan dulu, supaya jadwal yang terlewat segera ditutup.
+  var kick;
+  try {
+    kick = kickIngestIfIdle_(cfg, props, now);
+  } catch (e) {
+    kick = { note: 'error pemicu', problem: String(e.message || e) };
+  }
+  console.log('kickIngestIfIdle: ' + kick.note + (kick.problem ? ' · MASALAH: ' + kick.problem : ''));
+  var kickAction = decideAlert(!kick.problem, props.getProperty('LAST_KICK_ALERT_AT'), now, cfg.ALERT_INTERVAL_HOURS);
+  if (kickAction === 'alert') {
+    MailApp.sendEmail(alertEmail_(cfg), '[GempaNusa] Pemicu cadangan ingest bermasalah',
+      'Pengawas tidak bisa memeriksa/memicu workflow ingest:\n\n' + kick.problem +
+      '\n\nBila token kedaluwarsa: buat token baru (lihat watchdog/README.md) lalu ganti Script Property GITHUB_TOKEN.' +
+      '\nJadwal GitHub tetap berjalan; email "data basi" tetap dikirim bila data tidak diperbarui.');
+    props.setProperty('LAST_KICK_ALERT_AT', now.toISOString());
+  } else if (kickAction === 'recovered') {
+    props.deleteProperty('LAST_KICK_ALERT_AT');
+  }
+
+  // 2) Penilaian data basi.
   var status = null, fetchError = null;
   try {
     status = JSON.parse(fetchText_(rawUrl_(cfg, 'data/status.json')));
@@ -273,6 +391,7 @@ function checkStaleness() {
       'Pengawas GempaNusa mendeteksi masalah:\n\n' + verdict.reason +
       '\n\nPeriksa workflow: ' + actionsUrl +
       '\nStatus: ' + rawUrl_(cfg, 'data/status.json') +
+      '\nPemicu cadangan: ' + kick.note + (kick.problem ? ' (' + kick.problem + ')' : '') +
       '\n\nEmail berikutnya paling cepat ' + cfg.ALERT_INTERVAL_HOURS + ' jam lagi bila masalah berlanjut.');
     props.setProperty('LAST_ALERT_AT', now.toISOString());
   } else if (action === 'recovered') {
@@ -417,6 +536,15 @@ function writeMirrorData_(sheet, table) {
   if (maxCols > nCols) sheet.deleteColumns(nCols + 1, maxCols - nCols);
 }
 
+/** Ringkasan pemicu cadangan untuk tab info: waktu terakhir + jumlah bulan ini. */
+function kickInfo_(now) {
+  var props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('GITHUB_TOKEN')) return 'nonaktif (GITHUB_TOKEN belum dipasang)';
+  var last = props.getProperty('LAST_KICK_AT');
+  var n = props.getProperty('KICK_COUNT_' + now.toISOString().slice(0, 7)) || '0';
+  return (last ? utcToWib(last) : 'belum pernah') + ' · ' + n + ' kali bulan ini';
+}
+
 function writeMirrorInfo_(sheet, cfg, now, table, months, statusJson) {
   var rows = [
     ['GempaNusa: salinan data gempa (hanya-baca)', ''],
@@ -429,6 +557,7 @@ function writeMirrorInfo_(sheet, cfg, now, table, months, statusJson) {
     ['Bulan yang disalin', months.join(', ') || '-'],
     ['Pipeline sukses terakhir (WIB)', statusJson && statusJson.last_success_at ? utcToWib(statusJson.last_success_at) : 'tidak diketahui'],
     ['Status pipeline', statusJson ? String(statusJson.status) : 'tidak diketahui'],
+    ['Pemicu cadangan terakhir (WIB)', kickInfo_(now)],
     ['Kamus kolom', 'https://github.com/' + cfg.REPO + '/blob/' + cfg.BRANCH + '/data/README.md'],
     ['Catatan cakupan', 'Feed BMKG hanya memuat 15 gempa terbaru M >= 5,0 dan 15 gempa dirasakan terbaru: ini bukan katalog lengkap.']
   ];
@@ -526,5 +655,6 @@ function installTriggers() {
 if (typeof module !== 'undefined') {
   module.exports = { evaluateStatus: evaluateStatus, decideAlert: decideAlert, countCsvRows: countCsvRows,
                      monthRange: monthRange, decideOverwrite: decideOverwrite, parseCsv: parseCsv,
-                     utcToWib: utcToWib, buildMirrorTable: buildMirrorTable, decideMirror: decideMirror };
+                     utcToWib: utcToWib, buildMirrorTable: buildMirrorTable, decideMirror: decideMirror,
+                     decideKick: decideKick };
 }

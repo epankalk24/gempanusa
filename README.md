@@ -41,7 +41,7 @@ Prinsip: satu penulis data, gagal secara terlihat (exit non-zero + Issue + `stat
 
 ## Jadwal dan saklar darurat
 
-Setelah merge ke `main`, ingest berjalan tiap 30 menit dan laporan tiap tanggal 1. Untuk menghentikan keduanya tanpa mengubah kode: Settings → Secrets and variables → Actions → tab **Variables** → `INGEST_ENABLED` = `false`. Hapus variabel itu (atau isi `true`) untuk menyalakan lagi. Run manual dari tab Actions selalu bisa.
+Setelah merge ke `main`, ingest berjalan tiap 30 menit dan laporan tiap tanggal 1. Untuk menghentikan keduanya tanpa mengubah kode: Settings → Secrets and variables → Actions → tab **Variables** → `INGEST_ENABLED` = `false`. Hapus variabel itu (atau isi `true`) untuk menyalakan lagi. Run manual dari tab Actions selalu bisa. Saklar yang sama juga menghentikan run yang dipicu pengawas Apps Script (pemicu cadangan saat jadwal GitHub terlewat; lihat `watchdog/README.md`).
 
 Izin tulis untuk commit `data/` sudah dideklarasikan di workflow (`permissions: contents: write`), jadi pengaturan izin repo tidak perlu diubah.
 
