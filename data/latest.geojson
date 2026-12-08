@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     128.15,
+     -7.62
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-01e13545301603dc",
+   "properties": {
+    "depth_km": 150.0,
+    "event_id": "bmkg-01e13545301603dc",
+    "felt_text": null,
+    "first_seen_at": "2026-12-08T11:24:52Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-08T11:24:52Z",
+    "mag_type": "M",
+    "magnitude": 5.4,
+    "origin_time_utc": "2026-12-08T05:56:01Z",
+    "region_text": "71 km TimurLaut MALUKUBRTDAYA",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      116.69,
      -8.32
     ],
