@@ -3,6 +3,58 @@
   {
    "geometry": {
     "coordinates": [
+     116.04,
+     -8.55
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-bf8c5d2ef2092d45",
+   "properties": {
+    "depth_km": 14.0,
+    "event_id": "bmkg-bf8c5d2ef2092d45",
+    "felt_text": "II Mataram, II Kab. Lombok Tengah",
+    "first_seen_at": "2026-12-09T02:05:24Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-09T02:05:24Z",
+    "mag_type": "M",
+    "magnitude": 2.6,
+    "origin_time_utc": "2026-12-08T16:27:39Z",
+    "region_text": "Pusat gempa berada di laut 18 km Barat Laut Lombok Barat",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     122.67,
+     -4.1
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-ffe8a69e31229bd5",
+   "properties": {
+    "depth_km": 5.0,
+    "event_id": "bmkg-ffe8a69e31229bd5",
+    "felt_text": "II-III Moramo",
+    "first_seen_at": "2026-12-09T02:05:24Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-09T02:05:24Z",
+    "mag_type": "M",
+    "magnitude": 2.6,
+    "origin_time_utc": "2026-12-08T16:16:33Z",
+    "region_text": "Pusat gempa berada di laut 23 km Tenggara Kendari",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      128.15,
      -7.62
     ],
@@ -38,10 +90,10 @@
    "properties": {
     "depth_km": 11.0,
     "event_id": "bmkg-cf7a2c69bf34c913",
-    "felt_text": "III Lombok Timur",
+    "felt_text": "III Lombok Timur, II Lombok Utara",
     "first_seen_at": "2026-12-08T04:57:36Z",
     "in_indonesia": true,
-    "last_updated_at": "2026-12-08T04:57:36Z",
+    "last_updated_at": "2026-12-09T02:05:24Z",
     "mag_type": "M",
     "magnitude": 3.7,
     "origin_time_utc": "2026-12-08T04:06:51Z",
