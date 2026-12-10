@@ -10,7 +10,7 @@
    "error": null,
    "failing_since": null,
    "http_status": 200,
-   "last_ok_at": "2026-12-10T17:55:04Z",
+   "last_ok_at": "2026-12-10T22:26:23Z",
    "n_records": 1,
    "n_rejected": 0,
    "ok": true
@@ -19,7 +19,7 @@
    "error": null,
    "failing_since": null,
    "http_status": 200,
-   "last_ok_at": "2026-12-10T17:55:04Z",
+   "last_ok_at": "2026-12-10T22:26:23Z",
    "n_records": 15,
    "n_rejected": 0,
    "ok": true
@@ -28,15 +28,15 @@
    "error": null,
    "failing_since": null,
    "http_status": 200,
-   "last_ok_at": "2026-12-10T17:55:04Z",
+   "last_ok_at": "2026-12-10T22:26:23Z",
    "n_records": 15,
    "n_rejected": 0,
    "ok": true
   }
  },
  "last_data_change_at": "2026-12-10T17:55:04Z",
- "last_run_at": "2026-12-10T17:55:04Z",
- "last_success_at": "2026-12-10T17:55:04Z",
+ "last_run_at": "2026-12-10T22:26:23Z",
+ "last_success_at": "2026-12-10T22:26:23Z",
  "message": null,
  "schema_version": 1,
  "status": "ok"
