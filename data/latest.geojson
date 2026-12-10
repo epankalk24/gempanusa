@@ -3,6 +3,84 @@
   {
    "geometry": {
     "coordinates": [
+     104.65,
+     -5.35
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-9adc47927c9e4fcc",
+   "properties": {
+    "depth_km": 2.0,
+    "event_id": "bmkg-9adc47927c9e4fcc",
+    "felt_text": "III Tanggamus",
+    "first_seen_at": "2026-12-10T17:55:04Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-10T17:55:04Z",
+    "mag_type": "M",
+    "magnitude": 3.5,
+    "origin_time_utc": "2026-12-10T11:55:11Z",
+    "region_text": "Pusat gempa berada di darat 15 km Utara Tanggamus",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     116.04,
+     -8.54
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-3fa7f87ae63fc32d",
+   "properties": {
+    "depth_km": 7.0,
+    "event_id": "bmkg-3fa7f87ae63fc32d",
+    "felt_text": "III Kota Mataram , III Kab. Lombok Barat, II Kab. Lombok Tengah",
+    "first_seen_at": "2026-12-10T17:55:04Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-10T17:55:04Z",
+    "mag_type": "M",
+    "magnitude": 3.6,
+    "origin_time_utc": "2026-12-10T10:53:29Z",
+    "region_text": "Pusat gempa berada di laut 19 km barat laut Lombok Barat",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     104.63,
+     -5.34
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-3e8855e2b6b17e5d",
+   "properties": {
+    "depth_km": 5.0,
+    "event_id": "bmkg-3e8855e2b6b17e5d",
+    "felt_text": "II Tanggamus",
+    "first_seen_at": "2026-12-10T17:55:04Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-10T17:55:04Z",
+    "mag_type": "M",
+    "magnitude": 3.3,
+    "origin_time_utc": "2026-12-10T08:17:47Z",
+    "region_text": "Pusat gempa berada di darat 16 km utara Tanggamus",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      95.69,
      5.3
     ],
