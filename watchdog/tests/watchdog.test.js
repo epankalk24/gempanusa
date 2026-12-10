@@ -120,3 +120,41 @@ test('Sheet cermin tidak ditimpa bila jumlah event menyusut', () => {
   assert.equal(w.decideMirror(10, 10).write, true);
   assert.equal(w.decideMirror(0, 3).write, true);
 });
+
+// --- Pemicu cadangan (decideKick) -------------------------------------------
+const KNOW = new Date('2026-12-08T11:00:00Z');
+const run = (status, createdAt) => ({ status, created_at: createdAt });
+
+test('pemicu: run terakhir baru (cron normal) tidak memicu', () => {
+  const d = w.decideKick(run('completed', '2026-12-08T10:37:30Z'), KNOW, 50, null, 25);
+  assert.equal(d.kick, false);
+  assert.match(d.reason, /normal/);
+});
+
+test('pemicu: tidak ada run > 50 menit memicu', () => {
+  const d = w.decideKick(run('completed', '2026-12-08T04:57:15Z'), KNOW, 50, null, 25);
+  assert.equal(d.kick, true);
+  assert.match(d.reason, /terlewat/);
+});
+
+test('pemicu: run lama yang masih berjalan/antre tidak dipicu ulang', () => {
+  for (const st of ['queued', 'in_progress', 'waiting', 'requested', 'pending']) {
+    assert.equal(w.decideKick(run(st, '2026-12-08T09:00:00Z'), KNOW, 50, null, 25).kick, false, st);
+  }
+});
+
+test('pemicu: throttle, tidak memicu lagi < 25 menit setelah pemicuan', () => {
+  const d = w.decideKick(run('completed', '2026-12-08T04:57:15Z'), KNOW, 50, '2026-12-08T10:45:00Z', 25);
+  assert.equal(d.kick, false);
+  assert.match(d.reason, /baru memicu/);
+  assert.equal(w.decideKick(run('completed', '2026-12-08T04:57:15Z'), KNOW, 50, '2026-12-08T10:30:00Z', 25).kick, true);
+});
+
+test('pemicu: run skipped/failed lama tetap dihitung sebagai run (tidak spam)', () => {
+  assert.equal(w.decideKick(run('completed', '2026-12-08T10:40:00Z'), KNOW, 50, null, 25).kick, false);
+});
+
+test('pemicu: belum ada run sama sekali memicu; created_at rusak tidak memicu', () => {
+  assert.equal(w.decideKick(null, KNOW, 50, null, 25).kick, true);
+  assert.equal(w.decideKick(run('completed', 'bukan-tanggal'), KNOW, 50, null, 25).kick, false);
+});

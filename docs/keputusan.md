@@ -26,6 +26,12 @@ Tafsir kerja (kemungkinan besar, belum pasti): `data.bmkg.go.id/DataMKG/TEWS` ad
 
 ## Keputusan
 
+### 2026-12-08 · Pemicu cadangan ingest dari Apps Script (jadwal GitHub terlewat)
+- **Masalah:** jadwal `cron` 30 menit hanya menghasilkan 1 run terjadwal antara merge (7 Des ±16.00 UTC) dan 8 Des 11.20 UTC; tidak ada run gagal, log run yang ada sukses, semua feed BMKG HTTP 200. Pengawas mengirim email "data basi" 6,4 jam. Akar masalah: event `schedule` GitHub bersifat usaha terbaik dan bisa ditunda/dibuang saat beban tinggi (dokumentasi GitHub; banyak laporan komunitas 2026).
+- **Keputusan:** `checkStaleness` (Apps Script, tiap 30 menit) memicu `workflow_dispatch` dengan `source=watchdog` bila run ingest terakhir > 50 menit lalu dan tidak ada yang berjalan. Token: fine-grained PAT, hanya repo ini, izin Actions read/write, di Script Properties. Cron GitHub tetap dipertahankan.
+- **Alasan:** Apps Script sudah terpasang dan terjadwal andal, jadi tidak ada layanan baru. Actions tetap satu-satunya penulis data (prinsip arsitektur v2 tidak berubah). Alternatif cron-job.org memerlukan token yang sama di layanan pihak ketiga.
+- **Dampak:** basi maksimum turun dari tak terbatas menjadi ±1,5 jam selama Apps Script dan token hidup. Ada satu kredensial baru yang perlu diperbarui saat kedaluwarsa (email peringatan bila ditolak). `INGEST_ENABLED=false` juga menghentikan run pengawas. Run pengawas memakai menit Actions yang sama dengan run terjadwal yang tergantikan (repo publik: gratis).
+
 ### 2026-12-07 · Desain web v2: peta penuh + panel melayang (arah A)
 - **Keputusan:** Refaldy memilih arah A dari tiga mockup (A peta penuh, B dasbor, C linimasa; lihat `docs/desain/`). Tambahan atas permintaan pemilik: tombol tema (otomatis/terang/gelap, disimpan di peramban) dan animasi denyut pada simbol gempa 24 jam terakhir. Arah B disimpan sebagai referensi tampilan laporan bulanan.
 - **Alasan:** perubahan kode paling kecil yang memperbaiki masalah utama (daftar gempa terkubur di ponsel, panel samping penuh filter, tidak ada ringkasan gempa terbaru). Dasbor B tidak dipakai di halaman peta karena statistik dari feed yang bukan katalog lengkap mudah disalahartikan.

@@ -1,12 +1,22 @@
 name: Ingest BMKG
+run-name: Ingest BMKG${{ inputs.source == 'watchdog' && ' (dipicu pengawas)' || '' }}
 
 # Satu-satunya penulis data/ di repo ini. Lihat docs/keputusan.md.
 on:
   schedule:
     # Tiap 30 menit, menit 7 dan 37 (menghindari antrean awal jam).
-    # Cron GitHub bisa terlambat beberapa menit sampai >30 menit saat ramai.
+    # Cron GitHub bisa terlambat berjam-jam atau terlewat (terjadi 7-8 Des
+    # 2026: 1 run terjadwal dalam ±19 jam). Pemicu cadangan: Apps Script
+    # pengawas memanggil workflow_dispatch dengan source=watchdog bila tidak
+    # ada run > 50 menit. Lihat watchdog/README.md dan docs/keputusan.md.
     - cron: "7,37 * * * *"
   workflow_dispatch:
+    inputs:
+      source:
+        description: "Asal pemicu (manual atau watchdog)"
+        required: false
+        default: manual
+        type: string
 
 # Jangan biarkan dua run ingest menulis bersamaan.
 concurrency:
@@ -21,8 +31,8 @@ jobs:
   ingest:
     # Saklar darurat: set variabel repo INGEST_ENABLED = false (Settings >
     # Secrets and variables > Actions > Variables) untuk menghentikan jadwal
-    # tanpa mengubah kode. Run manual (workflow_dispatch) selalu boleh.
-    if: github.event_name == 'workflow_dispatch' || vars.INGEST_ENABLED != 'false'
+    # DAN pemicu pengawas tanpa mengubah kode. Run manual selalu boleh.
+    if: (github.event_name == 'workflow_dispatch' && inputs.source != 'watchdog') || vars.INGEST_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
