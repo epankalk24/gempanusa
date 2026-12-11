@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     96.8,
+     4.72
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-11eb3206331b868e",
+   "properties": {
+    "depth_km": 3.0,
+    "event_id": "bmkg-11eb3206331b868e",
+    "felt_text": "III-IV Bener Meriah, III-IV Aceh Tengah",
+    "first_seen_at": "2026-12-11T11:45:36Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-11T11:45:36Z",
+    "mag_type": "M",
+    "magnitude": 3.8,
+    "origin_time_utc": "2026-12-11T08:26:07Z",
+    "region_text": "Pusat gempa berada di darat 7 km barat Bener Meriah",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      104.65,
      -5.35
     ],
