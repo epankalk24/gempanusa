@@ -3,6 +3,58 @@
   {
    "geometry": {
     "coordinates": [
+     126.81,
+     3.0
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-4c9259b2b4169225",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-4c9259b2b4169225",
+    "felt_text": null,
+    "first_seen_at": "2026-12-12T21:58:20Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-12T21:58:20Z",
+    "mag_type": "M",
+    "magnitude": 5.4,
+    "origin_time_utc": "2026-12-12T11:20:37Z",
+    "region_text": "111 km Tenggara MELONGUANE-SULUT",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     125.7,
+     5.42
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-4b4c6bb06b259ce6",
+   "properties": {
+    "depth_km": 178.0,
+    "event_id": "bmkg-4b4c6bb06b259ce6",
+    "felt_text": null,
+    "first_seen_at": "2026-12-12T21:58:20Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-12T21:58:20Z",
+    "mag_type": "M",
+    "magnitude": 5.5,
+    "origin_time_utc": "2026-12-12T09:27:48Z",
+    "region_text": "169 km BaratLaut PULAUKARATUNG-SULUT",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      118.47,
      -8.18
     ],
