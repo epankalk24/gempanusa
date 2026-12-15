@@ -3,6 +3,58 @@
   {
    "geometry": {
     "coordinates": [
+     120.34,
+     -0.95
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-abe30ba0bdad8368",
+   "properties": {
+    "depth_km": 5.0,
+    "event_id": "bmkg-abe30ba0bdad8368",
+    "felt_text": "II-III Parigi",
+    "first_seen_at": "2026-12-15T12:58:25Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-15T12:58:25Z",
+    "mag_type": "M",
+    "magnitude": 3.0,
+    "origin_time_utc": "2026-12-15T11:51:58Z",
+    "region_text": "Pusat gempa berada di laut 68 km Barat Laut Poso",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     120.33,
+     -0.96
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-46b78d089d5eabc7",
+   "properties": {
+    "depth_km": 11.0,
+    "event_id": "bmkg-46b78d089d5eabc7",
+    "felt_text": "II-III Parigi",
+    "first_seen_at": "2026-12-15T12:58:25Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-15T12:58:25Z",
+    "mag_type": "M",
+    "magnitude": 3.2,
+    "origin_time_utc": "2026-12-15T11:17:09Z",
+    "region_text": "Pusat gempa berada di darat 67 km barat laut Poso",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      126.81,
      3.0
     ],
