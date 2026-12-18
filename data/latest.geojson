@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     100.45,
+     -0.48
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-35f4382b63321eae",
+   "properties": {
+    "depth_km": 5.0,
+    "event_id": "bmkg-35f4382b63321eae",
+    "felt_text": "II - III Padang Panjang, II - III Tanah Datar",
+    "first_seen_at": "2026-12-18T05:50:42Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-18T05:50:42Z",
+    "mag_type": "M",
+    "magnitude": 3.3,
+    "origin_time_utc": "2026-12-18T04:31:14Z",
+    "region_text": "Pusat gempa berada di darat 7 km timur Padang Panjang",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      121.81,
      -4.07
     ],
