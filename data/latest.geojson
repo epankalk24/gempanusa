@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     130.44,
+     -4.92
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-9a47576dd8b1eab0",
+   "properties": {
+    "depth_km": 15.0,
+    "event_id": "bmkg-9a47576dd8b1eab0",
+    "felt_text": "II-III Banda",
+    "first_seen_at": "2026-12-19T06:53:42Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-19T06:53:42Z",
+    "mag_type": "M",
+    "magnitude": 5.9,
+    "origin_time_utc": "2026-12-19T06:03:03Z",
+    "region_text": "Pusat gempa berada di laut 201 km barat daya Seram Bagian Timur",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempaterkini;gempadirasakan",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      110.41,
      -8.05
     ],
