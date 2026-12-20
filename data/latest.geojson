@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     122.17,
+     -2.75
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-23fb53c6af5d4e0d",
+   "properties": {
+    "depth_km": 5.0,
+    "event_id": "bmkg-23fb53c6af5d4e0d",
+    "felt_text": "III Morowali",
+    "first_seen_at": "2026-12-20T08:41:34Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-20T08:41:34Z",
+    "mag_type": "M",
+    "magnitude": 3.8,
+    "origin_time_utc": "2026-12-20T06:45:43Z",
+    "region_text": "Pusat gempa berada di laut 30 km timur Morowali",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      130.44,
      -4.92
     ],
