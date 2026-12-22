@@ -3,6 +3,58 @@
   {
    "geometry": {
     "coordinates": [
+     104.31,
+     -6.18
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-a7e2433b0fc66811",
+   "properties": {
+    "depth_km": 18.0,
+    "event_id": "bmkg-a7e2433b0fc66811",
+    "felt_text": "III Bengkunat, III Pematang Sawah, III Lemong, II - III Liwa, II Semaka",
+    "first_seen_at": "2026-12-22T15:46:50Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-22T15:46:50Z",
+    "mag_type": "M",
+    "magnitude": 5.1,
+    "origin_time_utc": "2026-12-22T09:30:16Z",
+    "region_text": "Pusat gempa berada di laut 87 km Barat Daya Tanggamus",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempaterkini;gempadirasakan",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     107.9,
+     -8.04
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-ceeefa809d3d8945",
+   "properties": {
+    "depth_km": 20.0,
+    "event_id": "bmkg-ceeefa809d3d8945",
+    "felt_text": "III Pamarican, III Batu Hiu, II-III Cimerak, II - III Cijulang, II Pangandaran, II Cibereum, II Ciwidey, II Cikadu, II Caringin, II Cikajang, II Cianjur, II Tarogong Selatan, II Mekar Wangi, II Pameungpeuk",
+    "first_seen_at": "2026-12-22T15:46:50Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-22T15:46:50Z",
+    "mag_type": "M",
+    "magnitude": 4.2,
+    "origin_time_utc": "2026-12-22T09:11:55Z",
+    "region_text": "Pusat gempa berada di laut 75 km arah Barat Daya Kab. Pangandaran",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      120.68,
      -2.08
     ],
