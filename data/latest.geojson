@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     120.68,
+     -2.08
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-bd32ea266ca020bb",
+   "properties": {
+    "depth_km": 4.0,
+    "event_id": "bmkg-bd32ea266ca020bb",
+    "felt_text": "II - III Poso",
+    "first_seen_at": "2026-12-22T07:54:52Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-22T07:54:52Z",
+    "mag_type": "M",
+    "magnitude": 3.7,
+    "origin_time_utc": "2026-12-22T02:21:26Z",
+    "region_text": "Pusat gempa berada di darat 64 km Timur Laut Luwu utara",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      122.17,
      -2.75
     ],
@@ -1320,32 +1346,6 @@
     "magnitude": 5.4,
     "origin_time_utc": "2026-11-23T07:36:24Z",
     "region_text": "87 km TimurLaut MALUKUBRTDAYA",
-    "source": "BMKG",
-    "source_feeds": "gempaterkini",
-    "tsunami_flag": false
-   },
-   "type": "Feature"
-  },
-  {
-   "geometry": {
-    "coordinates": [
-     126.57,
-     3.12
-    ],
-    "type": "Point"
-   },
-   "id": "bmkg-5217b8253836ac8e",
-   "properties": {
-    "depth_km": 10.0,
-    "event_id": "bmkg-5217b8253836ac8e",
-    "felt_text": null,
-    "first_seen_at": "2026-12-07T16:03:59Z",
-    "in_indonesia": true,
-    "last_updated_at": "2026-12-07T16:03:59Z",
-    "mag_type": "M",
-    "magnitude": 5.4,
-    "origin_time_utc": "2026-11-22T07:54:39Z",
-    "region_text": "98 km BaratDaya MELONGUANE-SULUT",
     "source": "BMKG",
     "source_feeds": "gempaterkini",
     "tsunami_flag": false
