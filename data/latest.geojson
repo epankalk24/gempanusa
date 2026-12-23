@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     107.09,
+     -6.83
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-45290f251c1b4b38",
+   "properties": {
+    "depth_km": 9.0,
+    "event_id": "bmkg-45290f251c1b4b38",
+    "felt_text": "II - III Warungkondang, II Cilaku, II Cipanas, III Cianjur",
+    "first_seen_at": "2026-12-23T01:41:46Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-23T01:41:46Z",
+    "mag_type": "M",
+    "magnitude": 3.0,
+    "origin_time_utc": "2026-12-22T22:52:10Z",
+    "region_text": "Pusat gempa berada di darat 5 km Barat Daya Kab. Cianjur",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      104.31,
      -6.18
     ],
