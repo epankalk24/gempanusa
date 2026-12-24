@@ -3,6 +3,58 @@
   {
    "geometry": {
     "coordinates": [
+     126.52,
+     5.62
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-c47aba1a811eb070",
+   "properties": {
+    "depth_km": 53.0,
+    "event_id": "bmkg-c47aba1a811eb070",
+    "felt_text": null,
+    "first_seen_at": "2026-12-24T16:22:00Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-24T16:22:00Z",
+    "mag_type": "M",
+    "magnitude": 5.6,
+    "origin_time_utc": "2026-12-24T14:37:10Z",
+    "region_text": "114 km BaratLaut PULAUKARATUNG-SULUT",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     98.71,
+     -2.28
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-335858307fe3cc53",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-335858307fe3cc53",
+    "felt_text": null,
+    "first_seen_at": "2026-12-24T16:22:00Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-24T16:22:00Z",
+    "mag_type": "M",
+    "magnitude": 5.4,
+    "origin_time_utc": "2026-12-24T14:22:38Z",
+    "region_text": "99 km BaratDaya KEP-MENTAWAI-SUMBAR",
+    "source": "BMKG",
+    "source_feeds": "gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      100.25,
      -0.31
     ],
