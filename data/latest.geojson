@@ -38,16 +38,16 @@
    "properties": {
     "depth_km": 10.0,
     "event_id": "bmkg-335858307fe3cc53",
-    "felt_text": null,
+    "felt_text": "III-IV Siberut Selatan",
     "first_seen_at": "2026-12-24T16:22:00Z",
     "in_indonesia": true,
-    "last_updated_at": "2026-12-24T16:22:00Z",
+    "last_updated_at": "2026-12-25T01:42:49Z",
     "mag_type": "M",
     "magnitude": 5.4,
     "origin_time_utc": "2026-12-24T14:22:38Z",
-    "region_text": "99 km BaratDaya KEP-MENTAWAI-SUMBAR",
+    "region_text": "Pusat gempa berada di laut 99 km BaratDaya Kep-Mentawai",
     "source": "BMKG",
-    "source_feeds": "gempaterkini",
+    "source_feeds": "autogempa;gempaterkini;gempadirasakan",
     "tsunami_flag": false
    },
    "type": "Feature"
