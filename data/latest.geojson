@@ -1429,32 +1429,6 @@
     "tsunami_flag": false
    },
    "type": "Feature"
-  },
-  {
-   "geometry": {
-    "coordinates": [
-     117.26,
-     -10.79
-    ],
-    "type": "Point"
-   },
-   "id": "bmkg-66b60aaa4ed5b14b",
-   "properties": {
-    "depth_km": 10.0,
-    "event_id": "bmkg-66b60aaa4ed5b14b",
-    "felt_text": null,
-    "first_seen_at": "2026-12-07T16:03:59Z",
-    "in_indonesia": true,
-    "last_updated_at": "2026-12-07T16:03:59Z",
-    "mag_type": "M",
-    "magnitude": 5.6,
-    "origin_time_utc": "2026-11-26T09:08:39Z",
-    "region_text": "230 km Tenggara SUMBAWABARAT-NTB",
-    "source": "BMKG",
-    "source_feeds": "gempaterkini",
-    "tsunami_flag": false
-   },
-   "type": "Feature"
   }
  ],
  "type": "FeatureCollection"
