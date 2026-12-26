@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     119.82,
+     0.97
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-fbafc456134217a9",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-fbafc456134217a9",
+    "felt_text": "IV Toli-Toli, IV Dampelas",
+    "first_seen_at": "2026-12-26T01:39:18Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-26T01:39:18Z",
+    "mag_type": "M",
+    "magnitude": 5.9,
+    "origin_time_utc": "2026-12-25T21:52:21Z",
+    "region_text": "Pusat gempa berada di laut 104 km Barat Laut Toli-Toli",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempaterkini;gempadirasakan",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      126.52,
      5.62
     ],
