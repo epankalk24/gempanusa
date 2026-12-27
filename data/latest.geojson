@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     127.17,
+     -3.12
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-c757f16209b5fc4a",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-c757f16209b5fc4a",
+    "felt_text": "IV Namlea",
+    "first_seen_at": "2026-12-27T10:03:21Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-27T10:03:21Z",
+    "mag_type": "M",
+    "magnitude": 5.2,
+    "origin_time_utc": "2026-12-27T04:03:09Z",
+    "region_text": "Pusat gempa berada di laut 17 km Timur Laut Buru",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempaterkini;gempadirasakan",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      126.48,
      5.17
     ],
