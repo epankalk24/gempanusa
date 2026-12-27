@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     107.37,
+     -6.72
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-b9af0644ffa6d39e",
+   "properties": {
+    "depth_km": 5.0,
+    "event_id": "bmkg-b9af0644ffa6d39e",
+    "felt_text": "II - III Plered, II - III Darangdan, II - III Cipeundeuy, II - III Tegalwaru",
+    "first_seen_at": "2026-12-27T21:22:52Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-27T21:22:52Z",
+    "mag_type": "M",
+    "magnitude": 3.2,
+    "origin_time_utc": "2026-12-27T20:48:32Z",
+    "region_text": "Pusat gempa berada di darat 20 km barat daya Kab. Purwakarta",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      114.8,
      -9.69
     ],
