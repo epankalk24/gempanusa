@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     126.48,
+     5.17
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-0dd804df1fe05337",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-0dd804df1fe05337",
+    "felt_text": null,
+    "first_seen_at": "2026-12-27T02:48:47Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-27T02:48:47Z",
+    "mag_type": "M",
+    "magnitude": 5.4,
+    "origin_time_utc": "2026-12-27T02:30:33Z",
+    "region_text": "80 km BaratLaut PULAUKARATUNG-SULUT",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      123.47,
      -7.19
     ],
