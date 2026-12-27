@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     114.8,
+     -9.69
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-dbc082482d0197ff",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-dbc082482d0197ff",
+    "felt_text": "II Kuta Selatan",
+    "first_seen_at": "2026-12-27T16:55:16Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-27T16:55:16Z",
+    "mag_type": "M",
+    "magnitude": 4.4,
+    "origin_time_utc": "2026-12-27T11:05:35Z",
+    "region_text": "Pusat gempa berada di laut 110 km Barat Daya Kuta Selatan",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      127.17,
      -3.12
     ],
