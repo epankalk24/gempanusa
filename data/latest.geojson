@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     126.82,
+     0.57
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-e3e99a40f31f99db",
+   "properties": {
+    "depth_km": 14.0,
+    "event_id": "bmkg-e3e99a40f31f99db",
+    "felt_text": "III Ternate, III Tidore",
+    "first_seen_at": "2026-12-28T19:57:29Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-28T19:57:29Z",
+    "mag_type": "M",
+    "magnitude": 4.7,
+    "origin_time_utc": "2026-12-28T18:45:30Z",
+    "region_text": "Pusat gempa berada di laut 65 km barat Ternate",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      107.37,
      -6.72
     ],
