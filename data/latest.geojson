@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     107.85,
+     -8.04
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-85e6234b16f17e09",
+   "properties": {
+    "depth_km": 22.0,
+    "event_id": "bmkg-85e6234b16f17e09",
+    "felt_text": "III Pangandaran",
+    "first_seen_at": "2026-12-29T18:43:41Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-29T18:43:41Z",
+    "mag_type": "M",
+    "magnitude": 4.5,
+    "origin_time_utc": "2026-12-29T16:36:38Z",
+    "region_text": "Pusat gempa berada di laut 80 km barat daya Kab. Pangandaran",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      117.96,
      0.91
     ],
@@ -1530,32 +1556,6 @@
     "region_text": "49 km BaratDaya PARIAMAN-SUMBAR",
     "source": "BMKG",
     "source_feeds": "gempaterkini;gempadirasakan",
-    "tsunami_flag": false
-   },
-   "type": "Feature"
-  },
-  {
-   "geometry": {
-    "coordinates": [
-     124.09,
-     0.1
-    ],
-    "type": "Point"
-   },
-   "id": "bmkg-2daa9bfe6ae60fdd",
-   "properties": {
-    "depth_km": 10.0,
-    "event_id": "bmkg-2daa9bfe6ae60fdd",
-    "felt_text": null,
-    "first_seen_at": "2026-12-07T16:03:59Z",
-    "in_indonesia": true,
-    "last_updated_at": "2026-12-07T16:03:59Z",
-    "mag_type": "M",
-    "magnitude": 5.1,
-    "origin_time_utc": "2026-11-29T15:18:57Z",
-    "region_text": "32 km Tenggara BOLAANGUKI-BOLSEL-SULUT",
-    "source": "BMKG",
-    "source_feeds": "gempaterkini",
     "tsunami_flag": false
    },
    "type": "Feature"
