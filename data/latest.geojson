@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     117.96,
+     0.91
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-fbfeae07994558cd",
+   "properties": {
+    "depth_km": 11.0,
+    "event_id": "bmkg-fbfeae07994558cd",
+    "felt_text": "II - III Sangkulirang, Kutai Timur",
+    "first_seen_at": "2026-12-29T10:44:59Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-29T10:44:59Z",
+    "mag_type": "M",
+    "magnitude": 3.4,
+    "origin_time_utc": "2026-12-29T05:08:13Z",
+    "region_text": "Pusat gempa berada di darat 102 km Timur Laut Bontang",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      126.82,
      0.57
     ],
