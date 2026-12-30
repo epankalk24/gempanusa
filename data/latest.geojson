@@ -3,6 +3,32 @@
   {
    "geometry": {
     "coordinates": [
+     114.1,
+     -7.63
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-880ecd3a0c1c0783",
+   "properties": {
+    "depth_km": 20.0,
+    "event_id": "bmkg-880ecd3a0c1c0783",
+    "felt_text": "IV Situbondo, III Probolinggo, III Sumenep, III Denpasar",
+    "first_seen_at": "2026-12-30T07:08:10Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-30T07:08:10Z",
+    "mag_type": "M",
+    "magnitude": 4.6,
+    "origin_time_utc": "2026-12-30T06:05:47Z",
+    "region_text": "Pusat gempa berada di laut 15 km timur laut Situbondo",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      107.85,
      -8.04
     ],
