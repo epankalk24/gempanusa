@@ -3,6 +3,58 @@
   {
    "geometry": {
     "coordinates": [
+     111.77,
+     -9.69
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-c466020ff8bb3254",
+   "properties": {
+    "depth_km": 10.0,
+    "event_id": "bmkg-c466020ff8bb3254",
+    "felt_text": null,
+    "first_seen_at": "2026-12-31T02:28:10Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-31T02:28:10Z",
+    "mag_type": "M",
+    "magnitude": 6.8,
+    "origin_time_utc": "2026-12-31T02:16:57Z",
+    "region_text": "178 km Tenggara TRENGGALEK-JATIM",
+    "source": "BMKG",
+    "source_feeds": "autogempa;gempaterkini",
+    "tsunami_flag": false
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     110.5,
+     -7.93
+    ],
+    "type": "Point"
+   },
+   "id": "bmkg-49cb117d9088dee5",
+   "properties": {
+    "depth_km": 14.0,
+    "event_id": "bmkg-49cb117d9088dee5",
+    "felt_text": "II Bantul",
+    "first_seen_at": "2026-12-31T02:28:10Z",
+    "in_indonesia": true,
+    "last_updated_at": "2026-12-31T02:28:10Z",
+    "mag_type": "M",
+    "magnitude": 3.3,
+    "origin_time_utc": "2026-12-31T01:56:40Z",
+    "region_text": "Pusat gempa berada di darat 14 km barat laut Gunungkidul",
+    "source": "BMKG",
+    "source_feeds": "gempadirasakan",
+    "tsunami_flag": null
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
      114.1,
      -7.63
     ],
