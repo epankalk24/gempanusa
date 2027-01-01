@@ -1,0 +1,73 @@
+usgs_id,origin_time_utc,latitude,longitude,depth_km,magnitude,mag_type,place,review_status,tsunami_flag,url
+us6000ues2,2026-12-01T07:20:46Z,-8.8181,125.1818,10.0,4.8,mb,"19 km NNW of Maliana, Timor Leste",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ues2
+us6000uetj,2026-12-01T12:11:34Z,0.2649,121.5223,156.297,4.8,mb,"174 km W of Gorontalo, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uetj
+us6000uf0z,2026-12-02T10:33:21Z,1.2677,126.8274,81.644,4.5,mb,"81 km NW of Ternate, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf0z
+us6000uf1n,2026-12-02T13:17:45Z,-0.6022,99.9207,89.57,5.0,mww,"22 km W of Pariaman, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf1n
+us6000uf3p,2026-12-02T15:59:37Z,2.9758,126.7499,35.0,5.3,mww,"196 km NW of Tobelo, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf3p
+us6000uf62,2026-12-02T20:07:10Z,2.915,126.6353,10.0,5.5,mww,"201 km NW of Tobelo, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf62
+us6000ufaj,2026-12-03T11:32:08Z,-8.3034,121.4295,10.0,5.3,mb,"64 km NNW of Ende, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufaj
+us6000ufsb,2026-12-04T21:37:49Z,-6.6416,106.1003,66.839,4.5,mb,"35 km SSW of Rangkasbitung, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufsb
+us6000ufuw,2026-12-05T03:36:38Z,-8.1228,129.218,10.0,4.7,mb,"248 km E of Lospalos, Timor Leste",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufuw
+us6000ufwh,2026-12-05T09:03:26Z,6.3273,126.2271,70.06,4.5,mb,"6 km SE of Pondaguitan, Philippines",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufwh
+us6000ufx6,2026-12-05T13:06:22Z,3.4447,126.3051,10.0,4.8,mb,"235 km SSE of Sarangani, Philippines",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufx6
+us6000ug08,2026-12-05T22:23:45Z,0.0516,123.7565,115.782,4.5,mb,"87 km WSW of Modisi, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug08
+us6000ug1q,2026-12-06T06:03:18Z,-6.0846,113.0772,574.443,5.6,mww,"112 km NNE of Bangkalan, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug1q
+us6000ug2p,2026-12-06T07:15:48Z,-7.5879,126.3714,10.147,4.5,mb,"98 km N of Baukau, Timor Leste",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug2p
+us6000ug40,2026-12-06T13:50:43Z,-8.745,124.2024,119.024,4.6,mb,"54 km NNW of Pante Makasar, Timor Leste",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug40
+us6000ug4r,2026-12-06T17:33:57Z,-10.3308,122.7149,55.58,5.2,mb,"57 km NW of Baa, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug4r
+us6000ug8f,2026-12-07T07:10:27Z,-0.1345,123.1134,146.598,4.5,mb,"74 km S of Gorontalo, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug8f
+us7000u656,2026-12-07T14:51:13Z,-8.3254,120.2723,10.0,4.5,mb,"38 km NW of Ruteng, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u656
+us6000ugww,2026-12-08T01:03:45Z,-8.3377,116.7154,10.0,5.0,mww,"18 km NNE of Labuan Lombok, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugww
+us6000ugxw,2026-12-08T05:55:57Z,-7.5215,128.0758,140.685,5.0,mb,"162 km NE of Lospalos, Timor Leste",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugxw
+us6000uh1e,2026-12-08T20:10:07Z,0.0426,123.6073,143.882,4.7,mb,"81 km SE of Gorontalo, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh1e
+us6000uh70,2026-12-09T09:54:56Z,-6.095,131.3731,44.794,4.6,mb,"161 km WSW of Tual, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh70
+us6000uh77,2026-12-09T11:07:18Z,3.8194,122.9115,550.668,5.0,mb,"269 km SSE of Tabiauan, Philippines",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh77
+us6000uh7f,2026-12-09T12:03:13Z,-6.4195,104.5855,49.924,4.5,mb,"132 km SW of Bandar Lampung, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh7f
+us6000uhb3,2026-12-09T18:01:23Z,-8.5909,111.4983,64.449,5.0,mb,"61 km SSW of Trenggalek, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhb3
+us6000uheb,2026-12-10T02:56:47Z,5.105,95.6929,10.0,4.5,mb,"42 km SW of Sigli, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uheb
+us7000u6v0,2026-12-10T07:42:29Z,-2.2998,138.9592,43.006,4.5,mb,"188 km W of Abepura, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6v0
+us6000uhhj,2026-12-10T16:22:13Z,-7.9488,130.3659,10.0,5.1,mb,"Pulau Pulau Tanimbar, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhhj
+us7000u5m4,2026-12-11T16:24:55Z,4.3788,125.7956,89.025,4.9,mb,"119 km SSE of Sarangani, Philippines",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5m4
+us7000u5s0,2026-12-12T01:20:31Z,2.7167,126.7662,35.0,4.9,mb,"176 km NW of Tobelo, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5s0
+us7000u5sj,2026-12-12T03:25:35Z,-9.706,107.9608,10.0,4.6,mb,"247 km SSW of Cilacap, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5sj
+us7000u5tm,2026-12-12T08:17:36Z,2.7082,126.7187,46.577,4.6,mb,"179 km NW of Tobelo, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5tm
+us7000u5u2,2026-12-12T09:27:47Z,5.4958,125.4495,204.392,5.0,mww,"9 km SSE of Bukid, Philippines",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5u2
+us7000u5ua,2026-12-12T11:20:38Z,2.7506,126.6628,37.381,5.5,mb,"187 km NW of Tobelo, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ua
+us7000u5vq,2026-12-12T16:16:23Z,-6.9536,126.96,388.992,4.5,mb,"173 km N of Lospalos, Timor Leste",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5vq
+us7000u5wd,2026-12-12T19:38:47Z,-1.1657,138.6842,10.0,4.5,mb,"268 km NW of Abepura, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5wd
+us7000u5yi,2026-12-13T06:06:38Z,-3.883,129.231,111.822,4.5,mb,"69 km SSE of Amahai, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5yi
+us7000u60h,2026-12-13T13:06:26Z,-6.5506,128.169,304.53,4.5,mb,"253 km NNE of Lospalos, Timor Leste",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u60h
+us7000u642,2026-12-14T11:06:45Z,-8.2103,118.5908,10.0,4.6,mb,"31 km NNW of Bima, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u642
+us7000u694,2026-12-15T02:25:40Z,5.4061,125.3333,77.804,4.7,mb,"14 km W of Sarangani, Philippines",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u694
+us7000u69t,2026-12-15T05:15:06Z,1.2987,126.378,39.524,4.7,mb,"125 km WNW of Ternate, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u69t
+us7000u6bq,2026-12-15T13:01:21Z,5.446,125.4266,10.769,4.7,mb,"6 km NW of Sarangani, Philippines",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bq
+us7000u6br,2026-12-15T13:11:51Z,5.6486,125.4073,53.597,4.9,mb,"3 km WNW of Nuing, Philippines",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6br
+us7000u6bu,2026-12-15T14:05:26Z,-6.2893,102.2964,10.0,4.9,mb,"271 km SSW of Pagar Alam, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bu
+us7000u6e5,2026-12-15T19:23:10Z,2.7163,127.1086,94.779,4.6,mb,"148 km NW of Tobelo, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6e5
+us7000u6t1,2026-12-17T14:36:57Z,-7.8869,120.3596,13.121,5.1,mb,"80 km N of Ruteng, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6t1
+us7000u6td,2026-12-17T15:42:26Z,-7.7548,120.4365,10.0,4.8,mb,"94 km N of Ruteng, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6td
+us7000u6xp,2026-12-18T01:40:56Z,-5.932,127.0568,10.0,4.5,mb,"277 km SSW of Ambon, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6xp
+us7000u6yx,2026-12-18T07:06:48Z,-9.4871,121.3981,104.467,5.9,mww,"76 km SSW of Ende, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6yx
+us7000u74t,2026-12-18T18:03:22Z,0.256,121.9855,193.271,4.5,mb,"123 km WSW of Gorontalo, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u74t
+us7000u75j,2026-12-18T20:02:02Z,-7.3562,105.42,18.312,4.6,mb,"117 km SSW of Labuan, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u75j
+us7000u78j,2026-12-19T06:03:01Z,-5.059,130.4188,10.0,5.7,mww,"252 km SE of Masohi, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78j
+us7000u7df,2026-12-20T04:49:09Z,-5.3676,130.3766,73.315,4.6,mb,"264 km W of Tual, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7df
+us7000u7e5,2026-12-20T08:16:55Z,0.5122,126.098,35.0,4.9,mb,"146 km WSW of Ternate, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7e5
+us7000u7nf,2026-12-21T16:56:42Z,-9.4352,112.8761,35.0,4.6,mb,"136 km S of Dampit, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7nf
+us7000u7tc,2026-12-22T00:48:58Z,-5.3599,130.447,100.951,4.6,mb,"257 km W of Tual, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7tc
+us7000u7v7,2026-12-22T09:30:13Z,-6.0516,104.4741,30.82,5.0,mb,"111 km SW of Bandar Lampung, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7v7
+us7000u85g,2026-12-23T19:45:57Z,-5.0358,130.5594,9.643,4.5,mb,"251 km WNW of Tual, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u85g
+us7000u890,2026-12-24T02:04:11Z,-5.4834,129.7653,187.454,4.6,mb,"254 km SSE of Amahai, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u890
+us7000u8bi,2026-12-24T14:22:39Z,-2.1893,98.8987,10.0,5.2,mww,"78 km WSW of Tuapejat, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8bi
+us7000u8bk,2026-12-24T14:37:12Z,5.6923,126.344,114.925,5.3,mww,"76 km SSE of Pondaguitan, Philippines",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8bk
+us7000u8jv,2026-12-25T21:52:23Z,0.8933,119.93,35.0,5.5,mb,"199 km N of Palu, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8jv
+us7000u8kr,2026-12-26T00:25:22Z,-2.2964,98.6835,10.0,4.5,mb,"105 km WSW of Tuapejat, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8kr
+us7000u8pf,2026-12-26T21:08:37Z,-6.9537,123.4662,639.433,5.5,mww,"190 km SSE of Baubau, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8pf
+us7000u8r8,2026-12-27T01:59:25Z,-7.3514,127.6472,10.0,4.5,mb,"147 km NNE of Lospalos, Timor Leste",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8r8
+us7000u8ra,2026-12-27T02:30:34Z,5.326,126.5033,96.612,5.1,mb,"115 km E of Sarangani, Philippines",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ra
+us7000u8rs,2026-12-27T04:03:08Z,-3.1129,127.2231,10.0,5.4,mb,"124 km WNW of Ambon, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8rs
+us7000u8ry,2026-12-27T04:49:56Z,-6.1334,130.6849,118.62,4.5,mb,"235 km WSW of Tual, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ry
+us7000u8wa,2026-12-27T20:32:58Z,-6.5956,129.8352,177.272,4.7,mb,Banda Sea,reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wa
+us7000u91t,2026-12-28T18:45:33Z,0.5208,126.9013,64.499,5.1,mb,"61 km WSW of Ternate, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u91t
+us7000u9hv,2026-12-31T02:17:00Z,-9.4194,111.8264,67.0,6.0,mww,"144 km S of Boyolangu, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9hv
+us7000u9kz,2026-12-31T11:37:04Z,-2.1748,138.0829,25.572,5.1,mb,"248 km ESE of Biak, Indonesia",reviewed,False,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9kz
