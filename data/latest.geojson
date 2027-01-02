@@ -1533,32 +1533,6 @@
     "tsunami_flag": false
    },
    "type": "Feature"
-  },
-  {
-   "geometry": {
-    "coordinates": [
-     120.83,
-     -8.22
-    ],
-    "type": "Point"
-   },
-   "id": "bmkg-ee1baa7b0a51f872",
-   "properties": {
-    "depth_km": 10.0,
-    "event_id": "bmkg-ee1baa7b0a51f872",
-    "felt_text": "II-III Kab. Manggarai",
-    "first_seen_at": "2026-12-07T16:03:59Z",
-    "in_indonesia": true,
-    "last_updated_at": "2026-12-07T16:03:59Z",
-    "mag_type": "M",
-    "magnitude": 4.1,
-    "origin_time_utc": "2026-12-02T22:38:56Z",
-    "region_text": "Pusat gempa berada di laut 60 km Timur Laut RUTENG-MANGGARAI",
-    "source": "BMKG",
-    "source_feeds": "gempadirasakan",
-    "tsunami_flag": null
-   },
-   "type": "Feature"
   }
  ],
  "type": "FeatureCollection"
