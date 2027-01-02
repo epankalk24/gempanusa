@@ -1481,58 +1481,6 @@
     "tsunami_flag": null
    },
    "type": "Feature"
-  },
-  {
-   "geometry": {
-    "coordinates": [
-     115.2,
-     -9.39
-    ],
-    "type": "Point"
-   },
-   "id": "bmkg-6dd742b0fedeabce",
-   "properties": {
-    "depth_km": 20.0,
-    "event_id": "bmkg-6dd742b0fedeabce",
-    "felt_text": "II Kuta, II Denpasar",
-    "first_seen_at": "2026-12-07T16:03:59Z",
-    "in_indonesia": true,
-    "last_updated_at": "2026-12-07T16:03:59Z",
-    "mag_type": "M",
-    "magnitude": 4.4,
-    "origin_time_utc": "2026-12-03T12:03:16Z",
-    "region_text": "Pusat gempa berada di laut 66 km selatan Kuta Selatan",
-    "source": "BMKG",
-    "source_feeds": "gempadirasakan",
-    "tsunami_flag": null
-   },
-   "type": "Feature"
-  },
-  {
-   "geometry": {
-    "coordinates": [
-     121.4,
-     -8.37
-    ],
-    "type": "Point"
-   },
-   "id": "bmkg-b81b35a35913f926",
-   "properties": {
-    "depth_km": 10.0,
-    "event_id": "bmkg-b81b35a35913f926",
-    "felt_text": "IV Kab. Ende, IV Kab. Sikka, III-IV Kab. Manggarai Timur, III-IV kab. Ngada, II Kab. Sumba Timur, III-IV Kab. Manggarai",
-    "first_seen_at": "2026-12-07T16:03:59Z",
-    "in_indonesia": true,
-    "last_updated_at": "2026-12-07T16:03:59Z",
-    "mag_type": "M",
-    "magnitude": 5.5,
-    "origin_time_utc": "2026-12-03T11:32:10Z",
-    "region_text": "35 km TimurLaut MBAY-NAGEKEO-NTT",
-    "source": "BMKG",
-    "source_feeds": "gempaterkini;gempadirasakan",
-    "tsunami_flag": false
-   },
-   "type": "Feature"
   }
  ],
  "type": "FeatureCollection"
